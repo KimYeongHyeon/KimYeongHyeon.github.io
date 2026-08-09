@@ -1,182 +1,56 @@
-# CV
+# kimyeonghyeon.github.io
 
-A CV-focused researcher portfolio built with Hugo and the PaperMod theme.
+Personal academic site of Kim YeongHyeon (Ph.D student @ BiLab, SNU), built with
+Hugo + PaperMod and a custom **Terminal Academic** design system.
 
-## Features
+Live: <https://kimyeonghyeon.github.io/>
 
-- 🎓 **Profile Mode** - Clean, professional landing page
-- 📚 **Publications Page** - Showcase your research papers
-- 🔬 **Projects Page** - Display your research projects
-- 📄 **About Page** - Complete academic profile
-- 🧾 **CV Page** - Browser-readable curriculum vitae
-- 🔍 **Search Functionality** - Easy content discovery
-- 🌓 **Dark/Light Mode** - Automatic theme switching
-- 📱 **Responsive Design** - Works on all devices
-- 🤖 **Auto-Update Publications** - Weekly automatic updates from Google Scholar
+## Pages
 
-## Quick Start
+| Path | What | Source |
+|------|------|--------|
+| `/` | The CV itself (home page) | `layouts/index.html` + `layouts/partials/resumate/cv.html` |
+| `/chronology/` | Career/research timeline | `layouts/_default/chronology.html` + `data/chronology.yaml` |
+| `/publications/` | Full publication list | **generated** — do not edit by hand, see below |
+| `/projects/` | Project deep dives | `content/projects.md` |
+| `/about/` | Biography + interests | `content/about.md` |
+| `/search/` | Client-side search (CV text included) | `content/search.md` + `layouts/index.json` |
+| `/posts/` | Blog (unlisted from nav on purpose) | `content/posts/` |
 
-### Development Server
+`/cv/` is an alias that redirects to `/`. The old `KimYeongHyeon/blog` repo is
+archived and only redirects here.
+
+## Design system
+
+`DESIGN.md` is the source of truth: tokens, components (`§ NN` modules,
+bracketed tags, dotted leaders), page inventory, and the R1–R10 invariants
+(webfont delivery, mobile widths, link affordance, print, dark-mode pinning,
+search indexing…). Read it before touching `assets/css/extended/custom.css`
+or the resumate layouts. Blog pages (`/posts/**`) deliberately stay stock
+PaperMod.
+
+## Publications pipeline
+
+`content/publications.md` is regenerated weekly (Mondays 09:00 KST) by
+`.github/workflows/update-publications.yml` running
+`scripts/update_publications.py`, which fetches from the **OpenAlex API**
+using the explicit DOI list inside the script (author-name lookup is
+unreliable there).
+
+- **Add a paper**: add one DOI line to `DOIS` in `scripts/update_publications.py`.
+- **Run manually**: `python3 scripts/update_publications.py` (stdlib only,
+  no dependencies), or trigger the workflow from the Actions tab.
+
+## Development
 
 ```bash
-/opt/homebrew/bin/hugo server -D
+git submodule update --init themes/PaperMod
+hugo server
 ```
 
-Visit `http://localhost:1313` to see your site.
-
-### Build for Production
-
-```bash
-/opt/homebrew/bin/hugo
-```
-
-The static site will be generated in the `public/` directory.
-
-## Customization
-
-### Update Your Profile
-
-Edit `hugo.toml` to update:
-- The site name and profile title
-- Social media links
-- Profile image
-- Button links
-
-### Add Publications
-
-#### Manual Update
-Edit `content/publications.md` to manually add your research papers.
-
-#### Automatic Update from Google Scholar
-The site includes an automatic update system that fetches your publications from Google Scholar weekly.
-
-**Setup:**
-1. Install dependencies:
-   ```bash
-   pip install -r requirements.txt
-   ```
-
-2. Run the update script locally:
-   ```bash
-   python scripts/update_publications.py
-   ```
-
-**GitHub Actions (Automatic):**
-- Updates run every Monday at 9:00 AM KST
-- Can be manually triggered from GitHub Actions tab
-- See `scripts/README.md` for configuration details
-
-### Add Projects
-
-Edit `content/projects.md` to showcase your research projects:
-- Current projects
-- Past projects
-- Open source contributions
-- Collaborations
-
-### Update About Page
-
-Edit `content/about.md` to include:
-- Biography
-- Education
-- Experience
-- Skills
-- Awards
-
-## Directory Structure
-
-```
-.
-├── content/
-│   ├── about.md          # About page
-│   ├── publications.md   # Publications list
-│   ├── projects.md       # Projects showcase
-│   └── search.md         # Search page
-├── static/
-│   └── cv.pdf            # Your CV (add this)
-│   └── profile.jpg       # Profile picture (add this)
-├── themes/
-│   └── PaperMod/         # Theme
-├── hugo.toml             # Configuration
-└── README.md
-```
-
-## Adding Content
-
-### Update Your CV Page
-
-Edit `content/cv.md` to update the browser-readable CV.
-
-### Add Your CV PDF
-
-Place your CV PDF in the `static/` directory:
-```bash
-cp /path/to/your/cv.pdf static/cv.pdf
-```
-
-### Add Profile Picture
-
-Add your profile picture to the `static/` directory:
-```bash
-cp /path/to/your/photo.jpg static/profile.jpg
-```
+Build: `hugo --gc --minify` (CI uses Hugo 0.163.3 extended).
 
 ## Deployment
 
-### GitHub Pages
-
-1. Create a GitHub repository
-2. Push your code
-3. Enable GitHub Pages in repository settings
-4. Set source to GitHub Actions
-5. Add Hugo deployment workflow
-
-### Netlify
-
-1. Connect your Git repository
-2. Build command: `hugo --gc --minify`
-3. Publish directory: `public`
-4. Deploy!
-
-### Custom Domain
-
-Update `baseURL` in `hugo.toml`:
-```toml
-baseURL = 'https://your-domain.com/'
-```
-
-## Customizing Theme Colors
-
-Create `assets/css/extended/custom.css` to override colors:
-```css
-:root {
-    --primary: #your-color;
-}
-```
-
-## Tips
-
-### Optimizing for Academic Use
-
-1. **Publications**: Keep them updated with links to papers, code, and data
-2. **Projects**: Include images, demos, and GitHub links
-3. **CV**: Update regularly and keep it accessible
-4. **SEO**: Fill in meta descriptions in each page
-5. **Scholar Links**: Add Google Scholar, ORCID, ResearchGate
-
-### Content Organization
-
-- Use clear headings
-- Add relevant links (papers, code, demos)
-- Include visuals for projects
-- Keep information current
-- Add contact information
-
-## Support
-
-- [Hugo Documentation](https://gohugo.io/documentation/)
-- [PaperMod Documentation](https://github.com/adityatelange/hugo-PaperMod/wiki)
-
-## License
-
-This portfolio template is free to use and modify for your academic website.
+Push to `main` → `.github/workflows/deploy.yml` builds and deploys to
+GitHub Pages.
