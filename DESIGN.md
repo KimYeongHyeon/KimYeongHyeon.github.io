@@ -50,7 +50,11 @@ Every Resumate class is prefixed `resumate-` and defined in `assets/css/extended
   `resumate-langs` (`resumate-lang`, `resumate-ln`, `resumate-lv`).
 - `resumate-doc` — the only class that styles *rendered markdown*. Its `h2`, `h3`, `p`, and
   `li` rules mirror `.resumate-sec h2`, `.resumate-entry-title`, and `.resumate-bullets li`
-  so a markdown page reads like a hand-built CV section. Scoped strictly to `.resumate-doc`;
+  so a markdown page reads like a hand-built CV section; `table`, `code`/`pre`, `img`, and
+  `blockquote` get matching ruled-sheet treatments so generated markdown cannot fall back to
+  theme defaults. `h3.pub-year` (emitted as `### 2026 {.pub-year}` by
+  `scripts/update_publications.py`) restyles a year heading as a group label so it reads as
+  a divider rather than another entry title. Scoped strictly to `.resumate-doc`;
   it never touches `.post-content`.
 - `chronology-*` — timeline-only additions layered on top of the Resumate sheet.
 
@@ -73,15 +77,28 @@ in `assets/css/extended/custom.css`. Use the token, never a raw value.
 | `--font-serif` (Lora) | — | Name only |
 | `--font-grotesk` (Space Grotesk) | — | Section headings, dates, chips, metadata |
 | `--font-sans` (Inter) | — | Everything else |
+| `--font-mono` | system mono stack | Code inside `.resumate-doc` only |
 | `--cv-name` … `--cv-meta` | `38 / 15 / 12 / 11 / 14.5 / 12.5 / 13.5 / 11.5 px` | Fixed type scale — sizes never scale with the viewport |
 
 Hierarchy comes from rules, weight, and letter-spacing, not from decorative color or extra
 shadows. Spacing is authored in px against the existing rhythm: 56px sheet gutters, 26px
 between blocks, 18px between entries, 8px inside an entry.
 
+The three web fonts load from `layouts/partials/extend_head.html` (Google Fonts `<link>`,
+Resumate pages only). Do not move them back to CSS `@import`: PaperMod concatenates
+extended CSS after the theme core, and CSS silently discards `@import` rules that follow
+other rules — visitors would get fallback fonts.
+
+Because the palette is pinned light, PaperMod's theme toggle is hidden on Resumate pages
+(`body:has(.resumate-page) #theme-toggle`); it stays functional on the blog side.
+
 ## 4. Print & responsive
 
-`@media print` flattens the sheet to A4 (white background, no shadow, no link color), drops
-the site header and footer, and sets `break-inside: avoid` on entries, publications, and
-blocks — the CV is meant to be printed straight from the browser. Under 720px the CV grid collapses to one column and
-gutters drop to 24px; under 820px the chronology grid becomes a stacked card list.
+`@media print` flattens the sheet to A4 (white background, no shadow, no link color or
+underline, no view-switcher pills), drops the site header and footer, and sets
+`break-inside: avoid` on entries, publications, blocks, and `.resumate-doc` lists, tables,
+code, and figures — the CV is meant to be printed straight from the browser. Under 720px
+the CV grid collapses to one column and gutters drop to 24px; under 820px the chronology
+grid becomes a stacked card list (the stacked reset must name
+`.chronology-card.chronology-point` / `.chronology-end` explicitly — a bare
+`.chronology-card` reset loses the specificity fight and cards collapse into slivers).

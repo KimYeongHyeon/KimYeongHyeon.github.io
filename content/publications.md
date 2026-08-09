@@ -7,7 +7,7 @@ summary: "Research Publications"
 
 ## Journal Articles
 
-### 2026
+### 2026 {.pub-year}
 
 **Adaptive thresholding for CT metal artifact reduction via LangGraph**  
 Yeonghyeon Kim and Kyungsang Kim and Dongheon Lee  
@@ -16,7 +16,7 @@ Yeonghyeon Kim and Kyungsang Kim and Dongheon Lee
 
 ---
 
-### 2025
+### 2025 {.pub-year}
 
 **Quantification of left ventricular mass in multiple views of echocardiograms using model-agnostic meta learning in a few-shot setting**  
 Yeong Hyeon Kim and Donghoon Kim and Jin Young Youm and Jiyoon Won and Seola Kim and Woohyun Park and Yisak Kim and Dongheon Lee  
@@ -25,7 +25,7 @@ Yeong Hyeon Kim and Donghoon Kim and Jin Young Youm and Jiyoon Won and Seola Kim
 
 ---
 
-### 2020
+### 2020 {.pub-year}
 
 **Combining obstacle avoidance and visual simultaneous localization and mapping for indoor navigation**  
 SongGuo Jin and Minhaz Uddin Ahmed and Jin Woo Kim and Yeong Hyeon Kim and Phill Kyu Rhee  
@@ -48,7 +48,7 @@ Dong Kyun Shin and Minhaz Uddin Ahmed and Yeong Hyeon Kim and Phill Kyu Rhee
 
 ---
 
-### 2019
+### 2019 {.pub-year}
 
 **Two person interaction recognition based on effective hybrid learning**  
 Minhaz Uddin Ahmed and Yeong Hyeon Kim and Jin Woo Kim and Md Rezaul Bashar and Phill Kyu Rhee  
@@ -64,7 +64,7 @@ Yeong Hyeon Kim and Dong Kyun Shin and Minhaz Uddin Ahmed and Phill Kyu Rhee
 
 ---
 
-### 2018
+### 2018 {.pub-year}
 
 **Wild facial expression recognition based on incremental active learning**  
 Minhaz Uddin Ahmed and Kim Jin Woo and Kim Yeong Hyeon and Md Rezaul Bashar and Phill Kyu Rhee  

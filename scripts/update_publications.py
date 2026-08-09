@@ -24,26 +24,35 @@ def format_publication(pub):
     """논문 정보를 마크다운 형식으로 변환"""
     title = pub.get('bib', {}).get('title', 'Unknown Title')
     authors = pub.get('bib', {}).get('author', 'Unknown Authors')
-    venue = pub.get('bib', {}).get('venue', 'Unknown Venue')
+    venue = pub.get('bib', {}).get('venue', '')
     year = pub.get('bib', {}).get('pub_year', 'Unknown Year')
     citations = pub.get('num_citations', 0)
     url = pub.get('pub_url', '')
-    
-    # 저자 이름에서 YeongHyeon Kim, YH Kim, KY Hyeon을 볼드 처리
-    authors = re.sub(r'\b(YeongHyeon Kim|YH Kim|KY Hyeon)\b', r'**\1**', authors)
-    
+
+    # 저자 이름 볼드 처리 — Scholar가 쓰는 표기 변형을 모두 커버한다
+    # (Yeonghyeon Kim / YeongHyeon Kim / Yeong Hyeon Kim / YH Kim / Kim Yeong Hyeon)
+    authors = re.sub(
+        r'\b(Yeong ?[Hh]yeon Kim|Kim Yeong ?[Hh]yeon|YH Kim)\b',
+        r'**\1**',
+        authors,
+    )
+
     md = f"**{title}**  \n"
     md += f"{authors}  \n"
-    md += f"*{venue}*  \n"
-    
+
+    # Scholar에 venue가 없으면 줄 자체를 생략한다 — "Unknown Venue" 플레이스홀더는
+    # 렌더링된 CV에서 미완성처럼 보인다.
+    if venue and venue.lower() not in {"unknown venue", "unknown", "na", "n/a"}:
+        md += f"*{venue}*  \n"
+
     if url:
         md += f"[[Paper]]({url})"
-    
+
     if citations > 0:
-        md += f" • {citations} citations"
-    
+        md += f" • {citations} citation{'s' if citations != 1 else ''}"
+
     md += "\n\n"
-    
+
     return md, year
 
 def update_publications_file(author):
@@ -72,9 +81,11 @@ summary: "Research Publications"
 
 """
     
-    # 연도별로 정렬하여 출력 (최신순)
+    # 연도별로 정렬하여 출력 (최신순). {.pub-year}는 Goldmark heading attribute로,
+    # custom.css의 `.resumate-doc h3.pub-year`가 연도를 그룹 라벨로 렌더링한다 —
+    # 논문 제목과 시각적으로 구분하기 위함.
     for year in sorted(publications_by_year.keys(), reverse=True):
-        content += f"### {year}\n\n"
+        content += f"### {year} {{.pub-year}}\n\n"
         for pub_md in publications_by_year[year]:
             content += pub_md
             content += "---\n\n"

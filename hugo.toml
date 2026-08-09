@@ -24,6 +24,20 @@ hideSummary = false
 showtoc = true
 tocopen = true
 
+# Mobile browser chrome tint. Matches the Resumate desk grey — the primary
+# surface on 6 of 8 pages — instead of PaperMod's dark-slate default, which
+# rendered dark chrome above the light CV.
+[params.assets]
+theme_color = "#e9eaec"
+
+# Search relevance. Without ignoreLocation, Fuse only matches terms near the
+# start of a document, so deep CV content was unfindable; the tighter threshold
+# cuts fuzzy false positives.
+[params.fuseOpts]
+ignoreLocation = true
+threshold = 0.3
+minMatchCharLength = 2
+
 # Social icons
 [[params.socialIcons]]
 name = "email"
