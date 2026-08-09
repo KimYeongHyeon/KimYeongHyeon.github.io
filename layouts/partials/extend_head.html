@@ -1,10 +1,13 @@
-{{- /* Resumate web fonts (Lora, Space Grotesk, Inter). Loaded here because the
-       `@import` route is dead on arrival: PaperMod concatenates extended CSS
-       after the theme core, and CSS ignores any `@import` that follows other
-       rules. Gated to Resumate pages — the blog deliberately keeps PaperMod's
-       system font stack. */ -}}
-{{- if or .IsHome (in (slice "chronology" "resumate-doc") .Layout) }}
+{{- /* Terminal Academic web fonts (JetBrains Mono, IBM Plex Sans). Loaded here
+       because the `@import` route is dead on arrival: PaperMod concatenates
+       extended CSS after the theme core, and CSS ignores any `@import` that
+       follows other rules. Gated to Resumate pages — the CV, chronology,
+       doc pages, search and 404, all of which render the plate. The blog
+       deliberately keeps PaperMod's system font stack (DESIGN.md §4).
+       Weights are exactly the ones the stylesheet asks for: mono 400/500/700
+       (body meta, labels, name), sans 400/500/600 (prose, titles). */ -}}
+{{- if or .IsHome (eq .Kind "404") (in (slice "chronology" "resumate-doc" "search") .Layout) }}
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Lora:ital,wght@0,400;0,700;1,400&family=Space+Grotesk:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap">
 {{- end }}

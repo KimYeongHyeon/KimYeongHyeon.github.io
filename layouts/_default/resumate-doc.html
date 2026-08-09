@@ -1,15 +1,22 @@
 {{- define "main" }}
 <article class="resumate-page">
   <div class="resumate-sheet">
-    <header class="resumate-masthead">
+    <div class="resumate-docstrip">
+      <span>Kim YeongHyeon — {{ .Title }}</span>
+      <span>Rev. {{ now.Format "2006-01" }} · Seoul, KR</span>
+    </div>
+
+    <header class="resumate-masthead resumate-masthead-doc">
       <h1 class="resumate-name">{{ .Title }}</h1>
+      {{- /* The role line is a subtitle, not an echo: /about/ has
+             `summary: "About"`, which rendered a teal "About" directly under the
+             heading "About Me". Drop it when it only restates the title. */ -}}
       {{- with or .Params.summary .Summary }}
+      {{- if not (in (lower $.Title) (lower .)) }}
       <div class="resumate-role">{{ . }}</div>
       {{- end }}
-      <nav class="resumate-viewnav" aria-label="CV views">
-        <a href="/">CV</a>
-        <a href="/chronology/">Chronology</a>
-      </nav>
+      {{- end }}
+      {{- partial "resumate/viewnav.html" . }}
     </header>
 
     <div class="resumate-doc">

@@ -24,11 +24,11 @@ hideSummary = false
 showtoc = true
 tocopen = true
 
-# Mobile browser chrome tint. Matches the Resumate desk grey — the primary
-# surface on 6 of 8 pages — instead of PaperMod's dark-slate default, which
-# rendered dark chrome above the light CV.
+# Mobile browser chrome tint. Matches the Terminal Academic paper background —
+# the primary surface on 6 of 8 pages — instead of PaperMod's dark-slate
+# default, which rendered dark chrome above the light CV.
 [params.assets]
-theme_color = "#e9eaec"
+theme_color = "#fbfaf7"
 
 # Search relevance. Without ignoreLocation, Fuse only matches terms near the
 # start of a document, so deep CV content was unfindable; the tighter threshold

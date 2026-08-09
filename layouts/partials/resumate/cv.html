@@ -1,291 +1,317 @@
 <article class="resumate-page">
   <div class="resumate-sheet">
+    <div class="resumate-docstrip">
+      <span>Kim YeongHyeon — Curriculum Vitae</span>
+      <span>Rev. {{ now.Format "2006-01" }} · Seoul, KR</span>
+    </div>
+
     <header class="resumate-masthead">
       <h1 class="resumate-name">Kim YeongHyeon</h1>
       <div class="resumate-role">Ph.D Student · BiLab, Seoul National University</div>
-      <div class="resumate-contacts">
-        <span><span class="resumate-k">Location</span> Seoul, Republic of Korea</span>
-        <a href="mailto:yeonghyeon.kim@snu.ac.kr"><span class="resumate-k">Email</span> yeonghyeon.kim@snu.ac.kr</a>
-        <a href="https://scholar.google.co.kr/citations?user=cLAlajcAAAAJ&amp;hl=ko"><span class="resumate-k">Scholar</span> Google Scholar</a>
-        <a href="https://github.com/KimYeongHyeon"><span class="resumate-k">GitHub</span> github.com/KimYeongHyeon</a>
-        <a href="https://www.linkedin.com/in/yeonghyeon-kim/"><span class="resumate-k">LinkedIn</span> linkedin.com/in/yeonghyeon-kim</a>
-      </div>
-      <nav class="resumate-viewnav" aria-label="CV views">
-        <a aria-current="page" href="/">CV</a>
-        <a href="/chronology/">Chronology</a>
-      </nav>
+      <dl class="resumate-contacts">
+        <dt>Location</dt>
+        <dd>Seoul, Republic of Korea</dd>
+        <dt>Email</dt>
+        <dd><a href="mailto:yeonghyeon.kim@snu.ac.kr">yeonghyeon.kim@snu.ac.kr</a></dd>
+        <dt>Scholar</dt>
+        <dd><a href="https://scholar.google.co.kr/citations?user=cLAlajcAAAAJ&amp;hl=ko">Google Scholar</a></dd>
+        <dt>GitHub</dt>
+        <dd><a href="https://github.com/KimYeongHyeon">github.com/KimYeongHyeon</a></dd>
+        <dt>LinkedIn</dt>
+        <dd><a href="https://www.linkedin.com/in/yeonghyeon-kim/">linkedin.com/in/yeonghyeon-kim</a></dd>
+      </dl>
+      {{- partial "resumate/viewnav.html" . }}
     </header>
 
     <div class="resumate-body">
-      <aside class="resumate-side">
-        <div class="resumate-sblock">
-          <h3>Education</h3>
-          <div class="resumate-edu">
-            <div class="resumate-d">Ph.D Student, Bioengineering</div>
-            <div class="resumate-s">Seoul National University</div>
-            <div class="resumate-y">Sep 2025 — Present</div>
-          </div>
-          <div class="resumate-edu">
-            <div class="resumate-d">M.S., Computer Engineering</div>
-            <div class="resumate-s">Inha University</div>
-            <div class="resumate-y">Aug 2020</div>
-          </div>
-          <div class="resumate-edu">
-            <div class="resumate-d">B.S., Computer Engineering</div>
-            <div class="resumate-s">Inha University</div>
-            <div class="resumate-y">Feb 2018</div>
-          </div>
-        </div>
-
-        <div class="resumate-sblock">
-          <h3>Skills</h3>
-          <div class="resumate-skillgroup">
-            <div class="resumate-gl">Programming</div>
-            <div class="resumate-chips"><span class="resumate-chip">Python</span></div>
-          </div>
-          <div class="resumate-skillgroup">
-            <div class="resumate-gl">AI / ML</div>
-            <div class="resumate-chips"><span class="resumate-chip">PyTorch</span><span class="resumate-chip">TensorFlow</span></div>
-          </div>
-          <div class="resumate-skillgroup">
-            <div class="resumate-gl">Medical Imaging</div>
-            <div class="resumate-chips"><span class="resumate-chip">DICOM</span><span class="resumate-chip">CT / MRI</span><span class="resumate-chip">Echocardiography</span></div>
-          </div>
-          <div class="resumate-skillgroup">
-            <div class="resumate-gl">Clinical AI</div>
-            <div class="resumate-chips"><span class="resumate-chip">Target-Trial Emulation</span><span class="resumate-chip">RWE</span><span class="resumate-chip">OMOP-CDM</span><span class="resumate-chip">MIMIC-IV</span></div>
-          </div>
-          <div class="resumate-skillgroup">
-            <div class="resumate-gl">Tools</div>
-            <div class="resumate-chips"><span class="resumate-chip">Git</span><span class="resumate-chip">Docker</span><span class="resumate-chip">LangGraph</span></div>
-          </div>
-        </div>
-
-        <div class="resumate-sblock">
-          <h3>Languages</h3>
-          <div class="resumate-langs">
-            <div class="resumate-lang"><span class="resumate-ln">Korean</span><span class="resumate-lv">Native</span></div>
-            <div class="resumate-lang"><span class="resumate-ln">English</span><span class="resumate-lv">Fluent</span></div>
-          </div>
-        </div>
-      </aside>
-
       <main class="resumate-main">
         <section class="resumate-sec resumate-block">
           <h2>Research Focus</h2>
-          <p class="resumate-lede">Biomedical AI methods for robust medical imaging and reproducible real-world evidence generation.</p>
-          <p class="resumate-lede"><strong>Core topics:</strong> CT metal artifact reduction, few-shot clinical imaging, target-trial emulation, OMOP-CDM, cohort construction, and evaluation reliability.</p>
+          <div class="resumate-modbody">
+            <p class="resumate-lede">Biomedical AI methods for robust medical imaging and reproducible real-world evidence generation.</p>
+            <p class="resumate-lede"><strong>Core topics:</strong> CT metal artifact reduction, few-shot clinical imaging, target-trial emulation, OMOP-CDM, cohort construction, and evaluation reliability.</p>
+          </div>
         </section>
 
         <section class="resumate-sec resumate-block">
           <h2>Career</h2>
-
-          <div class="resumate-entry">
-            <div class="resumate-entry-head">
-              <div class="resumate-entry-title">Seoul National University, BiLab</div>
-              <div class="resumate-entry-date">Sep 2025 — Present</div>
+          <div class="resumate-modbody">
+            <div class="resumate-entry">
+              <div class="resumate-entry-head">
+                <div class="resumate-entry-title">Seoul National University, BiLab</div>
+                <div class="resumate-entry-date">Sep 2025 — Present</div>
+              </div>
+              <div class="resumate-entry-sub">Ph.D Student, Bioengineering</div>
+              <ul class="resumate-bullets">
+                <li>Researching robust medical imaging and reproducible real-world evidence generation.</li>
+                <li>Building clinically auditable AI workflows around OMOP-CDM, target-trial emulation, and medical image evaluation.</li>
+              </ul>
             </div>
-            <div class="resumate-entry-sub">Ph.D Student, Bioengineering</div>
-            <ul class="resumate-bullets">
-              <li>Researching robust medical imaging and reproducible real-world evidence generation.</li>
-              <li>Building clinically auditable AI workflows around OMOP-CDM, target-trial emulation, and medical image evaluation.</li>
-            </ul>
-          </div>
 
-          <div class="resumate-entry">
-            <div class="resumate-entry-head">
-              <div class="resumate-entry-title">Chungnam University Medical Engineering Laboratory</div>
-              <div class="resumate-entry-date">Dec 2023 — Dec 2024</div>
+            <div class="resumate-entry">
+              <div class="resumate-entry-head">
+                <div class="resumate-entry-title">Chungnam University Medical Engineering Laboratory</div>
+                <div class="resumate-entry-date">Dec 2023 — Dec 2024</div>
+              </div>
+              <div class="resumate-entry-sub">Visiting Researcher</div>
+              <ul class="resumate-bullets">
+                <li>Developed CT metal artifact reduction and enhancement methods for the AAPM Grand Challenge.</li>
+                <li>Built evaluation workflows for medical image restoration experiments.</li>
+              </ul>
             </div>
-            <div class="resumate-entry-sub">Visiting Researcher</div>
-            <ul class="resumate-bullets">
-              <li>Developed CT metal artifact reduction and enhancement methods for the AAPM Grand Challenge.</li>
-              <li>Built evaluation workflows for medical image restoration experiments.</li>
-            </ul>
-          </div>
 
-          <div class="resumate-entry">
-            <div class="resumate-entry-head">
-              <div class="resumate-entry-title">DB Insurance Co., Ltd. (DB손해보험)</div>
-              <div class="resumate-entry-date">Oct 2022 — Aug 2025</div>
+            <div class="resumate-entry">
+              <div class="resumate-entry-head">
+                <div class="resumate-entry-title">DB Insurance Co., Ltd. (DB손해보험)</div>
+                <div class="resumate-entry-date">Oct 2022 — Aug 2025</div>
+              </div>
+              <div class="resumate-entry-sub">Senior Manager</div>
+              <ul class="resumate-bullets">
+                <li>Worked on knowledge acquisition and generative-AI initiatives in an enterprise insurance setting.</li>
+              </ul>
             </div>
-            <div class="resumate-entry-sub">Senior Manager</div>
-            <ul class="resumate-bullets">
-              <li>Worked on knowledge acquisition and generative-AI initiatives in an enterprise insurance setting.</li>
-            </ul>
-          </div>
 
-          <div class="resumate-entry">
-            <div class="resumate-entry-head">
-              <div class="resumate-entry-title">FA Solution</div>
-              <div class="resumate-entry-date">Mar 2021 — Oct 2022</div>
+            <div class="resumate-entry">
+              <div class="resumate-entry-head">
+                <div class="resumate-entry-title">FA Solution</div>
+                <div class="resumate-entry-date">Mar 2021 — Oct 2022</div>
+              </div>
+              <div class="resumate-entry-sub">AI Researcher</div>
+              <ul class="resumate-bullets">
+                <li>Worked on applied AI and computer-vision development in a product-facing research setting.</li>
+              </ul>
             </div>
-            <div class="resumate-entry-sub">AI Researcher</div>
-            <ul class="resumate-bullets">
-              <li>Worked on applied AI and computer-vision development in a product-facing research setting.</li>
-            </ul>
-          </div>
 
-          <div class="resumate-entry">
-            <div class="resumate-entry-head">
-              <div class="resumate-entry-title">Medical AI Expert Training, Korea Human Resource Development Institute</div>
-              <div class="resumate-entry-date">May 2022 — Nov 2022</div>
+            <div class="resumate-entry">
+              <div class="resumate-entry-head">
+                <div class="resumate-entry-title">Medical AI Expert Training, Korea Human Resource Development Institute</div>
+                <div class="resumate-entry-date">May 2022 — Nov 2022</div>
+              </div>
+              <div class="resumate-entry-sub">Team Leader</div>
+              <ul class="resumate-bullets">
+                <li>Developed a MAML-based segmentation model for left-ventricular mass quantification from multi-view echocardiograms.</li>
+                <li>Led research discussions with professors and clinicians to define medical-imaging research objectives.</li>
+              </ul>
             </div>
-            <div class="resumate-entry-sub">Team Leader</div>
-            <ul class="resumate-bullets">
-              <li>Developed a MAML-based segmentation model for left-ventricular mass quantification from multi-view echocardiograms.</li>
-              <li>Led research discussions with professors and clinicians to define medical-imaging research objectives.</li>
-            </ul>
-          </div>
 
-          <div class="resumate-entry">
-            <div class="resumate-entry-head">
-              <div class="resumate-entry-title">Intelligent Technology Lab, Inha University</div>
-              <div class="resumate-entry-date">Mar 2018 — Aug 2020</div>
+            <div class="resumate-entry">
+              <div class="resumate-entry-head">
+                <div class="resumate-entry-title">Intelligent Technology Lab, Inha University</div>
+                <div class="resumate-entry-date">Mar 2018 — Aug 2020</div>
+              </div>
+              <div class="resumate-entry-sub">Graduate Researcher</div>
+              <ul class="resumate-bullets">
+                <li>Contributed to six computer-vision papers, including one first-author publication.</li>
+                <li>Worked on hierarchical feature learning, open-set object detection, and active semi-supervised learning.</li>
+              </ul>
             </div>
-            <div class="resumate-entry-sub">Graduate Researcher</div>
-            <ul class="resumate-bullets">
-              <li>Contributed to six computer-vision papers, including one first-author publication.</li>
-              <li>Worked on hierarchical feature learning, open-set object detection, and active semi-supervised learning.</li>
-            </ul>
           </div>
         </section>
 
         <section class="resumate-sec resumate-block">
           <h2>Awards &amp; Honors</h2>
-
-          <div class="resumate-entry">
-            <div class="resumate-entry-head">
-              <div class="resumate-entry-title">Excellence Award — AI Co-Scientist Challenge Korea 2026</div>
-              <div class="resumate-entry-date">2026</div>
+          <div class="resumate-modbody">
+            <div class="resumate-entry">
+              <div class="resumate-entry-head">
+                <div class="resumate-entry-title">Excellence Award — AI Co-Scientist Challenge Korea 2026</div>
+                <div class="resumate-entry-date">2026</div>
+              </div>
+              <div class="resumate-entry-sub">President of KIST Award</div>
+              <ul class="resumate-bullets">
+                <li>Placed 4th overall at the 2026 AI Co-Scientist Challenge Korea.</li>
+                <li>Developed an OMOP-CDM-compatible target-trial-emulation workflow.</li>
+                <li>Covered cohort extraction, causal inference, propensity-score matching, and clinical report generation.</li>
+              </ul>
             </div>
-            <div class="resumate-entry-sub">President of KIST Award</div>
-            <ul class="resumate-bullets">
-              <li>Placed 4th overall at the 2026 AI Co-Scientist Challenge Korea.</li>
-              <li>Developed an OMOP-CDM-compatible target-trial-emulation workflow.</li>
-              <li>Covered cohort extraction, causal inference, propensity-score matching, and clinical report generation.</li>
-            </ul>
-          </div>
 
-          <div class="resumate-entry">
-            <div class="resumate-entry-head">
-              <div class="resumate-entry-title">Grand Prize — Korea Clinical Datathon 2025</div>
-              <div class="resumate-entry-date">Oct 2025</div>
+            <div class="resumate-entry">
+              <div class="resumate-entry-head">
+                <div class="resumate-entry-title">Grand Prize — Korea Clinical Datathon 2025</div>
+                <div class="resumate-entry-date">Oct 2025</div>
+              </div>
+              <div class="resumate-entry-sub">TELOS — Target-trial Emulation &amp; Learning-Oriented System</div>
+              <ul class="resumate-bullets">
+                <li>Led the team that won the Grand Prize at KCD 2025.</li>
+                <li>Built a target-trial emulation workflow for mapping trial protocols to observational cohorts, statistical analysis, and reproducible reporting.</li>
+                <li>Integrated trial-protocol extraction, MIMIC-IV cohort selection, statistical analysis, and automated reporting.</li>
+              </ul>
             </div>
-            <div class="resumate-entry-sub">TELOS — Target-trial Emulation &amp; Learning-Oriented System</div>
-            <ul class="resumate-bullets">
-              <li>Led the team that won the Grand Prize at KCD 2025.</li>
-              <li>Built a target-trial emulation workflow for mapping trial protocols to observational cohorts, statistical analysis, and reproducible reporting.</li>
-              <li>Integrated trial-protocol extraction, MIMIC-IV cohort selection, statistical analysis, and automated reporting.</li>
-            </ul>
-          </div>
 
-          <div class="resumate-entry">
-            <div class="resumate-entry-head">
-              <div class="resumate-entry-title">AAPM Grand Challenge</div>
-              <div class="resumate-entry-date">2024</div>
+            <div class="resumate-entry">
+              <div class="resumate-entry-head">
+                <div class="resumate-entry-title">AAPM Grand Challenge</div>
+                <div class="resumate-entry-date">2024</div>
+              </div>
+              <div class="resumate-entry-sub">CT Metal Artifact Reduction</div>
+              <ul class="resumate-bullets">
+                <li>Ranked 21st overall with a CT metal artifact reduction and enhancement model.</li>
+              </ul>
             </div>
-            <div class="resumate-entry-sub">CT Metal Artifact Reduction</div>
-            <ul class="resumate-bullets">
-              <li>Ranked 21st overall with a CT metal artifact reduction and enhancement model.</li>
-            </ul>
           </div>
         </section>
 
         <section class="resumate-sec resumate-block">
           <h2>Talks &amp; Presentations</h2>
-          <div class="resumate-entry">
-            <div class="resumate-entry-head">
-              <div class="resumate-entry-title">Iterative virtual clinical-trial simulation for automated real-world evidence generation</div>
-              <div class="resumate-entry-date">Jun 19, 2026</div>
+          <div class="resumate-modbody">
+            <div class="resumate-entry">
+              <div class="resumate-entry-head">
+                <div class="resumate-entry-title">Iterative virtual clinical-trial simulation for automated real-world evidence generation</div>
+                <div class="resumate-entry-date">Jun 19, 2026</div>
+              </div>
+              <div class="resumate-entry-sub">Student Research Presentation · SNU AI.MED 26 Gwanak</div>
+              <ul class="resumate-bullets">
+                <li>Presented in Session 2, Student Research Presentations.</li>
+                <li>2026-1 Semester SNU Medical AI Convergence Talent Training Program — Performance Sharing Meeting.</li>
+              </ul>
             </div>
-            <div class="resumate-entry-sub">Student Research Presentation · SNU AI.MED 26 Gwanak</div>
-            <ul class="resumate-bullets">
-              <li>Presented in Session 2, Student Research Presentations.</li>
-              <li>2026-1 Semester SNU Medical AI Convergence Talent Training Program — Performance Sharing Meeting.</li>
-            </ul>
           </div>
         </section>
 
         <section class="resumate-sec resumate-block">
           <h2>Selected Publications</h2>
-          <ol class="resumate-pubs">
-            <li>
-              <span class="resumate-ptitle">Adaptive thresholding for CT metal artifact reduction via LangGraph.</span>
-              <span class="resumate-pauthors"> <b>Yeonghyeon Kim</b>, Kyungsang Kim, Dongheon Lee.</span>
-              <span class="resumate-pvenue"> Physics in Medicine &amp; Biology</span>, 2026.
-            </li>
-            <li>
-              <span class="resumate-ptitle">Quantification of left-ventricular mass in multiple views of echocardiograms using model-agnostic meta-learning in a few-shot setting.</span>
-              <span class="resumate-pauthors"> <b>Yeong Hyeon Kim</b>, Donghoon Kim, Jin Young Youm, Jiyoon Won, Seola Kim, Woohyun Park, Yisak Kim, Dongheon Lee.</span>
-              <span class="resumate-pvenue"> PeerJ Computer Science</span>, 2025.
-            </li>
-            <li>
-              <span class="resumate-ptitle">Hierarchical open-set object detection in unseen data.</span>
-              <span class="resumate-pauthors"> <b>Yeong Hyeon Kim</b>, Dong Kyun Shin, Minhaz Uddin Ahmed, Phillkyu Rhee.</span>
-              <span class="resumate-pvenue"> Symmetry</span>, 2019.
-            </li>
-            <li>
-              <span class="resumate-ptitle">EER-ASSL: Combining rollback learning and deep learning for rapid adaptive object detection.</span>
-              <span class="resumate-pauthors"> Minhaz Uddin Ahmed, <b>Yeong Hyeon Kim</b>, Phillkyu Rhee.</span> 2020.
-            </li>
-          </ol>
+          <div class="resumate-modbody">
+            <ol class="resumate-pubs">
+              <li>
+                <span class="resumate-ptitle">Adaptive thresholding for CT metal artifact reduction via LangGraph.</span>
+                <span class="resumate-pauthors"> <b>Yeonghyeon Kim</b>, Kyungsang Kim, Dongheon Lee.</span>
+                <span class="resumate-pvenue"> Physics in Medicine &amp; Biology, 2026.</span>
+              </li>
+              <li>
+                <span class="resumate-ptitle">Quantification of left-ventricular mass in multiple views of echocardiograms using model-agnostic meta-learning in a few-shot setting.</span>
+                <span class="resumate-pauthors"> <b>Yeong Hyeon Kim</b>, Donghoon Kim, Jin Young Youm, Jiyoon Won, Seola Kim, Woohyun Park, Yisak Kim, Dongheon Lee.</span>
+                <span class="resumate-pvenue"> PeerJ Computer Science, 2025.</span>
+              </li>
+              <li>
+                <span class="resumate-ptitle">Hierarchical open-set object detection in unseen data.</span>
+                <span class="resumate-pauthors"> <b>Yeong Hyeon Kim</b>, Dong Kyun Shin, Minhaz Uddin Ahmed, Phillkyu Rhee.</span>
+                <span class="resumate-pvenue"> Symmetry, 2019.</span>
+              </li>
+              <li>
+                <span class="resumate-ptitle">EER-ASSL: Combining rollback learning and deep learning for rapid adaptive object detection.</span>
+                <span class="resumate-pauthors"> Minhaz Uddin Ahmed, <b>Yeong Hyeon Kim</b>, Phillkyu Rhee.</span>
+                <span class="resumate-pvenue"> 2020.</span>
+              </li>
+            </ol>
+          </div>
         </section>
 
         <section class="resumate-sec resumate-block">
           <h2>Open Source</h2>
-          <div class="resumate-entry">
-            <div class="resumate-entry-head">
-              <div class="resumate-entry-title">mimic-iv-omop-pg</div>
-              <div class="resumate-entry-date">2026</div>
+          <div class="resumate-modbody">
+            <div class="resumate-entry">
+              <div class="resumate-entry-head">
+                <div class="resumate-entry-title">mimic-iv-omop-pg</div>
+                <div class="resumate-entry-date">2026</div>
+              </div>
+              <div class="resumate-entry-sub">PostgreSQL port of the OHDSI/MIMIC ETL</div>
+              <ul class="resumate-bullets">
+                <li>Ported MIMIC-IV ETL workflows from BigQuery to PostgreSQL.</li>
+                <li>Converted 39 BigQuery SQL files, with 92% converted automatically.</li>
+                <li>Verified OHDSI unit tests, view creation, integrity checks, and DataQualityDashboard results.</li>
+              </ul>
             </div>
-            <div class="resumate-entry-sub">PostgreSQL port of the OHDSI/MIMIC ETL</div>
-            <ul class="resumate-bullets">
-              <li>Ported MIMIC-IV ETL workflows from BigQuery to PostgreSQL.</li>
-              <li>Converted 39 BigQuery SQL files, with 92% converted automatically.</li>
-              <li>Verified OHDSI unit tests, view creation, integrity checks, and DataQualityDashboard results.</li>
-            </ul>
-          </div>
 
-          <div class="resumate-entry">
-            <div class="resumate-entry-head">
-              <div class="resumate-entry-title"><a href="https://github.com/clinical-ontology-embeddings/omop-medcat-silver">clinical-ontology-embeddings/omop-medcat-silver</a></div>
-              <div class="resumate-entry-date">2026</div>
+            <div class="resumate-entry">
+              <div class="resumate-entry-head">
+                <div class="resumate-entry-title"><a href="https://github.com/clinical-ontology-embeddings/omop-medcat-silver">clinical-ontology-embeddings/omop-medcat-silver</a></div>
+                <div class="resumate-entry-date">2026</div>
+              </div>
+              <div class="resumate-entry-sub">Python · OMOP-targeted MedCAT silver sentence dataset</div>
+              <ul class="resumate-bullets">
+                <li>Maintained a regeneration recipe for an OMOP-targeted MedCAT-derived silver sentence dataset.</li>
+                <li>Repository: <a href="https://github.com/clinical-ontology-embeddings/omop-medcat-silver">https://github.com/clinical-ontology-embeddings/omop-medcat-silver</a></li>
+              </ul>
             </div>
-            <div class="resumate-entry-sub">Python · OMOP-targeted MedCAT silver sentence dataset</div>
-            <ul class="resumate-bullets">
-              <li>Maintained a regeneration recipe for an OMOP-targeted MedCAT-derived silver sentence dataset.</li>
-              <li>Repository: <a href="https://github.com/clinical-ontology-embeddings/omop-medcat-silver">https://github.com/clinical-ontology-embeddings/omop-medcat-silver</a></li>
-            </ul>
-          </div>
 
-          <div class="resumate-entry">
-            <div class="resumate-entry-head">
-              <div class="resumate-entry-title"><a href="https://github.com/snubilab/metric-dashboard">snubilab/metric-dashboard</a></div>
-              <div class="resumate-entry-date">2026</div>
+            <div class="resumate-entry">
+              <div class="resumate-entry-head">
+                <div class="resumate-entry-title"><a href="https://github.com/snubilab/metric-dashboard">snubilab/metric-dashboard</a></div>
+                <div class="resumate-entry-date">2026</div>
+              </div>
+              <div class="resumate-entry-sub">TypeScript · Educational web dashboard for medical imaging and ML evaluation</div>
+              <ul class="resumate-bullets">
+                <li>Built an educational web dashboard for learning medical-imaging and machine-learning evaluation metrics.</li>
+                <li>Live site: <a href="https://snubilab.github.io/metric-dashboard/">https://snubilab.github.io/metric-dashboard/</a></li>
+                <li>Repository: <a href="https://github.com/snubilab/metric-dashboard">https://github.com/snubilab/metric-dashboard</a></li>
+              </ul>
             </div>
-            <div class="resumate-entry-sub">TypeScript · Educational web dashboard for medical imaging and ML evaluation</div>
-            <ul class="resumate-bullets">
-              <li>Built an educational web dashboard for learning medical-imaging and machine-learning evaluation metrics.</li>
-              <li>Live site: <a href="https://snubilab.github.io/metric-dashboard/">https://snubilab.github.io/metric-dashboard/</a></li>
-              <li>Repository: <a href="https://github.com/snubilab/metric-dashboard">https://github.com/snubilab/metric-dashboard</a></li>
-            </ul>
-          </div>
 
-          <div class="resumate-entry">
-            <div class="resumate-entry-head">
-              <div class="resumate-entry-title"><a href="https://github.com/KimYeongHyeon/ICML_2026_Browser">KimYeongHyeon/ICML_2026_Browser</a></div>
-              <div class="resumate-entry-date">2026</div>
+            <div class="resumate-entry">
+              <div class="resumate-entry-head">
+                <div class="resumate-entry-title"><a href="https://github.com/KimYeongHyeon/ICML_2026_Browser">KimYeongHyeon/ICML_2026_Browser</a></div>
+                <div class="resumate-entry-date">2026</div>
+              </div>
+              <div class="resumate-entry-sub">HTML · ICML 2026 materials browser</div>
+              <ul class="resumate-bullets">
+                <li>Built a research utility for browsing ICML 2026 papers, posters, and workshop materials.</li>
+                <li>Live site: <a href="https://kimyeonghyeon.github.io/ICML_2026_Browser/">https://kimyeonghyeon.github.io/ICML_2026_Browser/</a></li>
+                <li>Repository: <a href="https://github.com/KimYeongHyeon/ICML_2026_Browser">https://github.com/KimYeongHyeon/ICML_2026_Browser</a></li>
+              </ul>
             </div>
-            <div class="resumate-entry-sub">HTML · ICML 2026 materials browser</div>
-            <ul class="resumate-bullets">
-              <li>Built a research utility for browsing ICML 2026 papers, posters, and workshop materials.</li>
-              <li>Live site: <a href="https://kimyeonghyeon.github.io/ICML_2026_Browser/">https://kimyeonghyeon.github.io/ICML_2026_Browser/</a></li>
-              <li>Repository: <a href="https://github.com/KimYeongHyeon/ICML_2026_Browser">https://github.com/KimYeongHyeon/ICML_2026_Browser</a></li>
-            </ul>
           </div>
         </section>
       </main>
+
+      <div class="resumate-hairline" aria-hidden="true"></div>
+
+      <aside class="resumate-side">
+        <div class="resumate-sblock">
+          <h3>Education</h3>
+          <div class="resumate-modbody">
+            <div class="resumate-edu">
+              <div class="resumate-d">Ph.D Student, Bioengineering</div>
+              <div class="resumate-s">Seoul National University</div>
+              <div class="resumate-y">Sep 2025 — Present</div>
+            </div>
+            <div class="resumate-edu">
+              <div class="resumate-d">M.S., Computer Engineering</div>
+              <div class="resumate-s">Inha University</div>
+              <div class="resumate-y">Aug 2020</div>
+            </div>
+            <div class="resumate-edu">
+              <div class="resumate-d">B.S., Computer Engineering</div>
+              <div class="resumate-s">Inha University</div>
+              <div class="resumate-y">Feb 2018</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="resumate-sblock">
+          <h3>Skills</h3>
+          <div class="resumate-modbody">
+            <div class="resumate-skillgroup">
+              <div class="resumate-gl">Programming</div>
+              <div class="resumate-chips"><span class="resumate-chip">Python</span></div>
+            </div>
+            <div class="resumate-skillgroup">
+              <div class="resumate-gl">AI / ML</div>
+              <div class="resumate-chips"><span class="resumate-chip">PyTorch</span><span class="resumate-chip">TensorFlow</span></div>
+            </div>
+            <div class="resumate-skillgroup">
+              <div class="resumate-gl">Medical Imaging</div>
+              <div class="resumate-chips"><span class="resumate-chip">DICOM</span><span class="resumate-chip">CT / MRI</span><span class="resumate-chip">Echocardiography</span></div>
+            </div>
+            <div class="resumate-skillgroup">
+              <div class="resumate-gl">Clinical AI</div>
+              <div class="resumate-chips"><span class="resumate-chip">Target-Trial Emulation</span><span class="resumate-chip">RWE</span><span class="resumate-chip">OMOP-CDM</span><span class="resumate-chip">MIMIC-IV</span></div>
+            </div>
+            <div class="resumate-skillgroup">
+              <div class="resumate-gl">Tools</div>
+              <div class="resumate-chips"><span class="resumate-chip">Git</span><span class="resumate-chip">Docker</span><span class="resumate-chip">LangGraph</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="resumate-sblock">
+          <h3>Languages</h3>
+          <div class="resumate-modbody">
+            <div class="resumate-langs">
+              <div class="resumate-lang"><span class="resumate-ln">Korean</span><span class="resumate-lv">Native</span></div>
+              <div class="resumate-lang"><span class="resumate-ln">English</span><span class="resumate-lv">Fluent</span></div>
+            </div>
+          </div>
+        </div>
+      </aside>
     </div>
   </div>
 </article>

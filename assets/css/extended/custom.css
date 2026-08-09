@@ -1,7 +1,15 @@
-/* Web fonts are loaded from layouts/partials/extend_head.html. `@import` cannot
-   live here: PaperMod concatenates extended CSS after the theme core, and CSS
-   discards any `@import` that follows other rules — the fonts silently never
-   loaded for visitors. */
+/* Terminal Academic — the design system for every CV-side page.
+   See DESIGN.md for tokens, components, and the R1–R10 contracts.
+
+   Web fonts (JetBrains Mono, IBM Plex Sans) are loaded from
+   layouts/partials/extend_head.html. `@import` cannot live here: PaperMod
+   concatenates extended CSS after the theme core, and CSS discards any
+   `@import` that follows other rules — the fonts silently never loaded for
+   visitors. */
+
+/* ============================================================
+   1. Blog side (PaperMod default look — deliberately untouched)
+   ============================================================ */
 
 .post-content {
   line-height: 1.75;
@@ -162,21 +170,74 @@
   }
 }
 
-/* A Resumate page is a white sheet on a grey desk in both colour schemes, so the
-   surrounding PaperMod chrome is pinned to its light palette. The `.list` and
-   `.dark` variants are required to outrank the theme's `.dark.list` background. */
+/* ============================================================
+   2. Page chrome around a Terminal Academic sheet
+   ============================================================ */
+
+/* A Resumate page is a printed plate on warm gridded paper in both colour
+   schemes, so the surrounding PaperMod chrome is pinned to that light palette.
+   The `.list` and `.dark` variants are required to outrank the theme's
+   `.dark.list` background.
+
+   This is also the single home of every Terminal Academic token: the header and
+   footer are part of the design, so the tokens have to be visible above
+   `.resumate-page`, not scoped inside it. */
 body:has(.resumate-page),
 body.list:has(.resumate-page),
 body.dark:has(.resumate-page) {
-  --theme: #e9eaec;
-  --entry: #ffffff;
-  --primary: rgb(30, 30, 30);
-  --secondary: rgb(108, 108, 108);
-  --tertiary: rgb(214, 214, 214);
-  --content: rgb(31, 31, 31);
-  --code-bg: rgb(245, 245, 245);
-  --border: rgb(238, 238, 238);
-  background: #e9eaec;
+  /* surfaces & ink */
+  --paper-bg: #fbfaf7;
+  --plate: #fdfcfa;
+  --ink: #1c1e21;
+  --ink-soft: #33363a;
+  --ink-muted: #5f6368;
+  --accent: #0f766e;
+  --accent-soft: rgb(15 118 110 / 0.2);
+  --rule: #e2e0da;
+  --band: #f3f1ea;
+  --leader: #c9c6bd;
+  --plate-shadow: 3px 3px 0 rgb(28 30 33 / 0.07);
+  --radius-sm: 2px;
+  --plate-w: 1020px;
+
+  /* type */
+  --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --font-sans: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --cv-name: 40px;
+  --cv-role: 13px;
+  --cv-strip: 10.5px;
+  --cv-mod: 11px;
+  --cv-gl: 10.5px;
+  --cv-entry: 15.5px;
+  --cv-sub: 11.5px;
+  --cv-body: 13.5px;
+  --cv-meta: 11.5px;
+  --cv-lede: 14px;
+
+  /* spacing */
+  --sp-1: 4px;
+  --sp-2: 8px;
+  --sp-3: 12px;
+  --sp-4: 16px;
+  --sp-5: 20px;
+  --sp-6: 24px;
+  --sp-7: 32px;
+  --sp-8: 40px;
+  --sp-9: 56px;
+
+  /* PaperMod chrome, pinned to the same palette */
+  --theme: #fbfaf7;
+  --entry: #fdfcfa;
+  --primary: #1c1e21;
+  --secondary: #5f6368;
+  --tertiary: #e2e0da;
+  --content: #33363a;
+  --code-bg: #f3f1ea;
+  --border: #e2e0da;
+  background-color: var(--paper-bg);
+  background-image:
+    repeating-linear-gradient(0deg, rgb(28 30 33 / 0.045) 0 1px, transparent 1px 24px),
+    repeating-linear-gradient(90deg, rgb(28 30 33 / 0.045) 0 1px, transparent 1px 24px);
   color: var(--primary);
 }
 
@@ -193,33 +254,53 @@ body:has(.resumate-page) #theme-toggle {
 body:has(.resumate-page) > .main {
   max-width: none;
   min-height: calc(100dvh - var(--header-height) - var(--footer-height));
-  padding: 24px 16px 40px;
+  padding: var(--sp-8) var(--sp-4) var(--sp-9);
 }
 
+/* Site header/footer speak the same monospaced document language as the sheet
+   they frame, and align to the plate's 1020px measure. */
+body:has(.resumate-page) .nav,
+body:has(.resumate-page) .footer {
+  max-width: calc(var(--plate-w) + var(--sp-7));
+  padding-inline: 0;
+}
+
+body:has(.resumate-page) .logo a,
+body:has(.resumate-page) #menu a {
+  font-family: var(--font-mono);
+}
+
+body:has(.resumate-page) .logo a {
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+body:has(.resumate-page) #menu a {
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+body:has(.resumate-page) #menu .active {
+  border-bottom: 2px solid var(--accent);
+  color: var(--accent);
+}
+
+body:has(.resumate-page) .footer {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.05em;
+}
+
+/* ============================================================
+   3. The plate itself
+   ============================================================ */
+
 .resumate-page {
-  --ink-900: #000000;
-  --ink-700: #454545;
-  --ink-500: #666666;
-  --paper: #ffffff;
-  --accent-blue: #005ba2;
-  --shadow-12: rgba(0, 0, 0, 0.12);
-  --elev-sheet: 0 8px 32px var(--shadow-12);
-  --radius-sm: 4px;
-  --font-serif: "Lora", ui-serif, Georgia, "Times New Roman", serif;
-  --font-grotesk: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
-  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
-  --font-mono: ui-monospace, "SF Mono", "Cascadia Code", Menlo, Consolas, monospace;
-  --tracking-tight: -0.01em;
-  --cv-name: 38px;
-  --cv-role: 15px;
-  --cv-h: 12px;
-  --cv-h-side: 11px;
-  --cv-entry: 14.5px;
-  --cv-sub: 12.5px;
-  --cv-body: 13.5px;
-  --cv-meta: 11.5px;
   box-sizing: border-box;
-  color: var(--ink-900);
+  color: var(--ink);
   font-family: var(--font-sans);
   word-break: normal;
   -webkit-font-smoothing: antialiased;
@@ -236,329 +317,449 @@ body:has(.resumate-page) > .main {
   word-break: normal;
 }
 
+/* ============================================================
+   4. Plate, document strip, masthead
+   ============================================================ */
+
 .resumate-sheet {
-  background: var(--paper);
-  border-top: 4px solid var(--accent-blue);
-  box-shadow: var(--elev-sheet);
+  background: var(--plate);
+  border: 1px solid var(--ink);
+  box-shadow: var(--plate-shadow);
   margin: 0 auto;
   max-width: 100%;
-  width: 860px;
+  width: var(--plate-w);
+}
+
+.resumate-docstrip {
+  align-items: baseline;
+  background: var(--band);
+  border-bottom: 1px solid var(--rule);
+  color: var(--ink-muted);
+  display: flex;
+  font-family: var(--font-mono);
+  font-size: var(--cv-strip);
+  gap: var(--sp-4);
+  justify-content: space-between;
+  letter-spacing: 0.09em;
+  padding: var(--sp-2) var(--sp-6);
+  text-transform: uppercase;
+}
+
+.resumate-docstrip span:first-child {
+  color: var(--ink-soft);
+  font-weight: 500;
 }
 
 .resumate-masthead {
-  border-bottom: 1.5px solid var(--ink-900);
-  padding: 44px 56px 28px;
+  border-bottom: 1px solid var(--rule);
+  padding: var(--sp-8) var(--sp-8) var(--sp-7);
 }
 
 .resumate-name {
-  color: var(--ink-900);
-  font-family: var(--font-serif);
+  color: var(--ink);
+  font-family: var(--font-mono);
   font-size: var(--cv-name);
   font-weight: 700;
-  letter-spacing: var(--tracking-tight);
-  line-height: 1.04;
+  letter-spacing: -0.02em;
+  line-height: 1.05;
   margin: 0;
 }
 
 .resumate-role {
-  color: var(--accent-blue);
+  color: var(--accent);
+  font-family: var(--font-mono);
   font-size: var(--cv-role);
-  font-weight: 600;
-  margin: 8px 0 0;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  margin: var(--sp-2) 0 0;
+}
+
+/* Compact masthead for markdown doc pages: the plate title is the page name,
+   the person's name is carried by the document strip above it. */
+.resumate-masthead-doc {
+  padding: var(--sp-6) var(--sp-8) var(--sp-5);
+}
+
+.resumate-masthead-doc .resumate-name {
+  font-size: 26px;
+  letter-spacing: -0.01em;
 }
 
 .resumate-contacts {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px 22px;
-  margin-top: 18px;
+  column-gap: var(--sp-4);
+  display: grid;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  grid-template-columns: max-content 1fr;
+  margin: var(--sp-6) 0 0;
+  max-width: 620px;
+  row-gap: 7px;
 }
 
-.resumate-contacts a,
-.resumate-contacts span {
-  align-items: baseline;
-  color: var(--ink-700);
-  display: inline-flex;
-  font-family: var(--font-grotesk);
-  font-size: var(--cv-meta);
-  gap: 6px;
+.resumate-contacts dt {
+  color: var(--ink-muted);
+  font-size: var(--cv-strip);
+  grid-column: 1;
+  letter-spacing: 0.07em;
+  padding-top: 1px;
+  text-align: right;
+  text-transform: uppercase;
+}
+
+.resumate-contacts dd {
+  color: var(--ink-soft);
+  grid-column: 2;
+  margin: 0;
   overflow-wrap: anywhere;
-  text-decoration: none;
-  word-break: normal;
-}
-
-.resumate-contacts a:hover {
-  color: var(--accent-blue);
 }
 
 .resumate-viewnav {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
-  margin-top: 16px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 500;
+  gap: var(--sp-3);
+  margin-top: var(--sp-6);
 }
 
 .resumate-viewnav a {
-  border: 1px solid #d2d2d2;
+  border: 1px solid var(--rule);
   border-radius: var(--radius-sm);
-  color: var(--ink-700);
-  font-family: var(--font-grotesk);
-  font-size: 11px;
-  font-weight: 700;
-  padding: 5px 10px;
+  color: var(--ink-soft);
+  letter-spacing: 0.08em;
+  padding: 4px 10px;
   text-decoration: none;
+  text-transform: uppercase;
+}
+
+/* Brackets are decoration, not content — they are drawn, not typed, so the
+   copied/plainified text stays clean. */
+.resumate-viewnav a::before {
+  content: "[";
+}
+
+.resumate-viewnav a::after {
+  content: "]";
 }
 
 .resumate-viewnav a:hover,
-.resumate-viewnav a:focus-visible,
-.resumate-viewnav a[aria-current="page"] {
-  border-color: var(--accent-blue);
-  color: var(--accent-blue);
+.resumate-viewnav a:focus-visible {
+  border-color: var(--accent);
+  color: var(--accent);
 }
 
-.resumate-k {
-  color: var(--accent-blue);
-  font-size: 9.5px;
-  font-weight: 600;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  white-space: nowrap;
+.resumate-viewnav a[aria-current="page"] {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--plate);
 }
+
+/* ============================================================
+   5. Body grid and numbered section modules
+   ============================================================ */
 
 .resumate-body {
+  column-gap: var(--sp-4);
+  counter-reset: rmod;
   display: grid;
-  grid-template-columns: 250px 1fr;
+  grid-template-columns: minmax(0, 1fr) 1px 300px;
+  padding: var(--sp-7) var(--sp-8) var(--sp-8);
+  row-gap: var(--sp-6);
 }
 
+.resumate-hairline {
+  background: var(--rule);
+}
+
+/* Auto-placement, deliberately: document order is main column then sidebar, and
+   the `§ NN` counter follows document order. That makes the stacked order at
+   narrow widths Research Focus → Career → … → Open Source → Education → Skills
+   → Languages. See DESIGN.md §4 — the narrative-first stack is the intended
+   trade-off, and it is why the sidebar is not hoisted with `order`. */
+.resumate-main,
 .resumate-side {
-  border-right: 1px solid #ececec;
-  padding: 30px 30px 40px 56px;
-}
-
-.resumate-main {
-  padding: 30px 56px 48px 36px;
-}
-
-.resumate-sec {
-  margin: 0 0 12px;
-}
-
-.resumate-sec h2 {
-  border-bottom: 1.5px solid var(--ink-900);
-  color: var(--ink-900);
-  font-family: var(--font-grotesk);
-  font-size: var(--cv-h);
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  margin: 0 0 12px;
-  padding-bottom: 7px;
-  text-transform: uppercase;
-}
-
-.resumate-main .resumate-block + .resumate-block {
-  margin-top: 26px;
-}
-
-.resumate-sblock {
-  margin-bottom: 26px;
-}
-
-.resumate-sblock:last-child {
-  margin-bottom: 0;
-}
-
-.resumate-side h3 {
-  border-bottom: 1px solid #e3e3e3;
-  color: var(--ink-900);
-  font-family: var(--font-grotesk);
-  font-size: var(--cv-h-side);
-  font-weight: 700;
-  letter-spacing: 0.11em;
-  margin: 0 0 11px;
-  padding-bottom: 6px;
-  text-transform: uppercase;
-}
-
-.resumate-entry {
-  break-inside: avoid;
-  margin-bottom: 18px;
-}
-
-.resumate-entry:last-child {
-  margin-bottom: 0;
-}
-
-.resumate-entry-head {
-  align-items: flex-start;
   display: flex;
-  gap: 16px;
-  justify-content: space-between;
-}
-
-.resumate-entry-title {
-  color: var(--ink-900);
-  flex: 1 1 auto;
-  font-size: var(--cv-entry);
-  font-weight: 700;
-  line-height: 1.25;
+  flex-direction: column;
+  gap: var(--sp-6);
   min-width: 0;
 }
 
+.resumate-sec,
+.resumate-sblock {
+  background: var(--plate);
+  border: 1px solid var(--rule);
+  margin: 0;
+}
+
+/* Module head. `§ 01` is generated by a counter that runs main column first,
+   then sidebar — never hardcode the number in markup. */
+.resumate-sec > h2,
+.resumate-side h3 {
+  align-items: baseline;
+  background: var(--band);
+  border: 0;
+  border-bottom: 1px solid var(--rule);
+  color: var(--ink);
+  display: flex;
+  font-family: var(--font-mono);
+  font-size: var(--cv-mod);
+  font-weight: 500;
+  gap: var(--sp-2);
+  letter-spacing: 0.1em;
+  margin: 0;
+  padding: var(--sp-3) var(--sp-5);
+  text-transform: uppercase;
+}
+
+.resumate-sec > h2::before,
+.resumate-side h3::before {
+  color: var(--accent);
+  content: "§ " counter(rmod, decimal-leading-zero);
+  counter-increment: rmod;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.resumate-modbody {
+  padding: var(--sp-5);
+}
+
+/* ============================================================
+   6. Entries — dotted leaders, bracket-free bullets
+   ============================================================ */
+
+.resumate-entry {
+  break-inside: avoid;
+}
+
+.resumate-entry + .resumate-entry {
+  border-top: 1px dashed var(--rule);
+  margin-top: var(--sp-5);
+  padding-top: var(--sp-5);
+}
+
+.resumate-entry-head {
+  align-items: baseline;
+  display: flex;
+  gap: var(--sp-2);
+}
+
+.resumate-entry-title {
+  color: var(--ink);
+  flex: 0 1 auto;
+  font-size: var(--cv-entry);
+  font-weight: 600;
+  line-height: 1.35;
+  min-width: 0;
+  order: 0;
+}
+
+/* The dotted leader is a generated flex item; `order` slots it between the
+   title and the date without asking the markup for a spacer element. */
+.resumate-entry-head::after {
+  border-bottom: 1px dotted var(--leader);
+  content: "";
+  flex: 1 1 auto;
+  min-width: 16px;
+  order: 1;
+  transform: translateY(-4px);
+}
+
 .resumate-entry-date {
-  color: var(--ink-500);
-  flex: none;
-  font-family: var(--font-grotesk);
+  color: var(--ink-muted);
+  flex: 0 0 auto;
+  font-family: var(--font-mono);
   font-size: var(--cv-meta);
-  padding-top: 2px;
+  order: 2;
   white-space: nowrap;
 }
 
 .resumate-entry-sub {
-  color: var(--accent-blue);
+  color: var(--ink-muted);
+  font-family: var(--font-mono);
   font-size: var(--cv-sub);
-  font-weight: 600;
-  margin-top: 2px;
+  letter-spacing: 0.01em;
+  margin-top: 3px;
 }
 
 .resumate-bullets {
   display: flex;
   flex-direction: column;
   gap: 5px;
-  margin: 8px 0 0;
-  padding-left: 17px;
+  list-style: none;
+  margin: var(--sp-2) 0 0;
+  padding-left: 0;
 }
 
 .resumate-bullets li {
-  color: var(--ink-700);
+  color: var(--ink-soft);
   font-size: var(--cv-body);
-  line-height: 1.5;
+  line-height: 1.55;
+  padding-left: 16px;
+  position: relative;
 }
 
-.resumate-bullets li::marker {
-  color: var(--accent-blue);
+.resumate-bullets li::before {
+  color: var(--accent);
+  content: "▸";
+  font-size: 11px;
+  left: 0;
+  position: absolute;
+  top: 0;
 }
 
 .resumate-lede {
-  color: var(--ink-700);
-  font-size: var(--cv-body);
-  line-height: 1.6;
-  margin: 0 0 8px;
+  color: var(--ink-soft);
+  font-size: var(--cv-lede);
+  line-height: 1.65;
+  margin: 0;
 }
 
-.resumate-lede:last-child {
-  margin-bottom: 0;
+.resumate-lede + .resumate-lede {
+  margin-top: var(--sp-3);
 }
 
 .resumate-lede strong {
-  color: var(--ink-900);
+  color: var(--ink);
+  font-weight: 600;
 }
 
-/* Links inside the CV main column (entry titles, bullets, publications) need a
-   visible affordance — unstyled they render in body ink and are undiscoverable. */
-.resumate-main a {
-  color: var(--accent-blue);
+/* Links inside the CV need a visible affordance — unstyled they render in body
+   ink and are undiscoverable. Colour alone would fail WCAG 1.4.1, so the
+   underline is persistent.
+   The masthead contact list is included deliberately: it is outside
+   `.resumate-main`, and its four links (email, Scholar, GitHub, LinkedIn) are
+   the most-clicked on the site. Left unscoped they computed to plain body ink —
+   1.38:1 against the adjacent non-link text, i.e. no cue at all. The viewnav is
+   excluded on purpose; it is a bordered pill and carries its own affordance. */
+.resumate-main a,
+.resumate-contacts a {
+  color: var(--accent);
   text-decoration: underline;
-  text-decoration-color: rgba(0, 91, 162, 0.35);
+  text-decoration-color: var(--accent-soft);
   text-underline-offset: 2px;
 }
 
 .resumate-main a:hover,
-.resumate-main a:focus-visible {
-  text-decoration-color: var(--accent-blue);
+.resumate-main a:focus-visible,
+.resumate-contacts a:hover,
+.resumate-contacts a:focus-visible {
+  text-decoration-color: var(--accent);
 }
+
+/* ============================================================
+   7. Publications list — bracketed reference numbers
+   ============================================================ */
 
 .resumate-pubs {
   counter-reset: pub;
   display: flex;
   flex-direction: column;
-  gap: 14px;
   list-style: none;
   margin: 0;
   padding: 0;
 }
 
+/* The index sits in a 32px gutter drawn with padding + an absolute marker, not
+   with grid columns: the title is a block, and as a grid item it would push the
+   author run into the 32px index track one word per line. */
 .resumate-pubs li {
   break-inside: avoid;
-  color: var(--ink-700);
-  font-size: var(--cv-body);
-  line-height: 1.5;
-  padding-left: 30px;
+  color: var(--ink-muted);
+  font-size: 12.5px;
+  line-height: 1.55;
+  padding-left: 32px;
   position: relative;
 }
 
+.resumate-pubs li + li {
+  border-top: 1px dashed var(--rule);
+  margin-top: var(--sp-4);
+  padding-top: var(--sp-4);
+}
+
 .resumate-pubs li::before {
-  color: var(--accent-blue);
-  content: counter(pub);
+  color: var(--accent);
+  content: "[" counter(pub) "]";
   counter-increment: pub;
-  font-family: var(--font-grotesk);
-  font-size: 11px;
+  font-family: var(--font-mono);
+  font-size: 12.5px;
   font-weight: 700;
   left: 0;
   position: absolute;
-  text-align: right;
   top: 1px;
-  width: 20px;
+}
+
+.resumate-pubs li + li::before {
+  top: calc(var(--sp-4) + 1px);
 }
 
 .resumate-ptitle {
-  color: var(--ink-900);
-  font-weight: 700;
+  color: var(--ink);
+  display: block;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.5;
+  margin-bottom: 4px;
 }
 
 .resumate-pauthors {
-  color: var(--ink-700);
+  color: var(--ink-muted);
 }
 
 .resumate-pauthors b {
-  color: var(--ink-900);
+  color: var(--ink-soft);
+  font-weight: 600;
 }
 
 .resumate-pvenue {
-  color: var(--ink-500);
-  font-style: italic;
+  color: var(--ink-muted);
+  font-family: var(--font-mono);
+  font-size: var(--cv-meta);
 }
 
-.resumate-edu {
-  margin-bottom: 14px;
-}
+/* ============================================================
+   8. Sidebar blocks
+   ============================================================ */
 
-.resumate-edu:last-child {
-  margin-bottom: 0;
+.resumate-edu + .resumate-edu {
+  border-top: 1px dashed var(--rule);
+  margin-top: var(--sp-4);
+  padding-top: var(--sp-4);
 }
 
 .resumate-d {
-  color: var(--ink-900);
-  font-size: 13px;
-  font-weight: 700;
-  line-height: 1.3;
+  color: var(--ink);
+  font-size: 13.5px;
+  font-weight: 600;
+  line-height: 1.4;
 }
 
 .resumate-s {
-  color: var(--ink-700);
-  font-size: 12px;
-  margin-top: 1px;
+  color: var(--ink-muted);
+  font-family: var(--font-mono);
+  font-size: var(--cv-meta);
+  margin-top: 2px;
 }
 
 .resumate-y {
-  color: var(--ink-500);
-  font-family: var(--font-grotesk);
+  color: var(--accent);
+  font-family: var(--font-mono);
   font-size: 11px;
   margin-top: 2px;
 }
 
-.resumate-skillgroup {
-  margin-bottom: 12px;
-}
-
-.resumate-skillgroup:last-child {
-  margin-bottom: 0;
+.resumate-skillgroup + .resumate-skillgroup {
+  margin-top: var(--sp-4);
 }
 
 .resumate-gl {
-  color: var(--ink-900);
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.04em;
+  color: var(--ink-muted);
+  font-family: var(--font-mono);
+  font-size: var(--cv-gl);
+  font-weight: 500;
+  letter-spacing: 0.08em;
   margin-bottom: 6px;
   text-transform: uppercase;
 }
@@ -566,49 +767,59 @@ body:has(.resumate-page) > .main {
 .resumate-chips {
   display: flex;
   flex-wrap: wrap;
-  gap: 5px;
+  gap: 6px 8px;
 }
 
+/* Bracketed tags: the brackets are drawn so the label text stays copyable. */
 .resumate-chip {
-  border: 1px solid #d2d2d2;
-  border-radius: var(--radius-sm);
-  color: var(--ink-700);
-  font-family: var(--font-grotesk);
-  font-size: 10.5px;
-  padding: 3px 8px;
+  color: var(--accent);
+  font-family: var(--font-mono);
+  font-size: 12px;
   white-space: nowrap;
+}
+
+.resumate-chip::before {
+  content: "[";
+}
+
+.resumate-chip::after {
+  content: "]";
 }
 
 .resumate-langs {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: var(--sp-2);
 }
 
 .resumate-lang {
   align-items: baseline;
   display: flex;
+  font-family: var(--font-mono);
+  font-size: 12.5px;
   justify-content: space-between;
 }
 
 .resumate-ln {
-  color: var(--ink-900);
-  font-size: 13px;
-  font-weight: 600;
+  color: var(--ink-soft);
 }
 
 .resumate-lv {
-  color: var(--accent-blue);
-  font-family: var(--font-grotesk);
+  color: var(--ink-muted);
   font-size: 11px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
 }
 
-/* Rendered markdown inside a Resumate sheet (publications, projects, about). */
+/* ============================================================
+   9. Rendered markdown inside a plate (publications, projects, about)
+   ============================================================ */
+
 .resumate-doc {
-  color: var(--ink-700);
+  color: var(--ink-soft);
   font-size: var(--cv-body);
-  line-height: 1.6;
-  padding: 30px 56px 48px;
+  line-height: 1.65;
+  padding: var(--sp-8);
 }
 
 .resumate-doc > :first-child {
@@ -616,62 +827,145 @@ body:has(.resumate-page) > .main {
 }
 
 .resumate-doc h2 {
-  border-bottom: 1.5px solid var(--ink-900);
-  color: var(--ink-900);
-  font-family: var(--font-grotesk);
-  font-size: var(--cv-h);
+  background: var(--band);
+  border: 1px solid var(--rule);
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 12px;
   font-weight: 700;
-  letter-spacing: 0.12em;
-  margin: 30px 0 12px;
-  padding-bottom: 7px;
+  letter-spacing: 0.1em;
+  margin: var(--sp-8) 0 var(--sp-5);
+  padding: var(--sp-3) var(--sp-5);
   text-transform: uppercase;
+}
+
+/* The paragraph directly under a module head reads as its lede. */
+.resumate-doc h2 + p {
+  font-size: var(--cv-lede);
+  line-height: 1.7;
+  max-width: 720px;
 }
 
 .resumate-doc h3 {
   break-after: avoid;
-  color: var(--ink-900);
+  color: var(--ink);
   font-size: var(--cv-entry);
-  font-weight: 700;
-  line-height: 1.25;
-  margin: 18px 0 4px;
+  font-weight: 600;
+  line-height: 1.35;
+  margin: var(--sp-6) 0 var(--sp-1);
 }
 
 /* Year group labels on /publications/ (emitted as `### 2026 {.pub-year}` by
-   scripts/update_publications.py). Mirrors the sidebar group-label recipe so a
-   year reads as a divider, not as another entry title. */
+   scripts/update_publications.py). The `##` mark plus the mono/leader colouring
+   makes a year read as a divider, not as another entry title. */
 .resumate-doc h3.pub-year {
-  border-bottom: 1px solid #e3e3e3;
-  color: var(--ink-500);
-  font-family: var(--font-grotesk);
-  font-size: var(--cv-h-side);
-  letter-spacing: 0.11em;
-  margin: 26px 0 12px;
-  padding-bottom: 6px;
+  align-items: baseline;
+  color: var(--ink);
+  display: flex;
+  font-family: var(--font-mono);
+  font-size: 15px;
+  gap: 10px;
+  letter-spacing: 0.08em;
+  margin: var(--sp-7) 0 var(--sp-3);
+}
+
+/* `--leader` here measured 1.67:1 on the plate, and this mark is the only thing
+   carrying the "divider, not entry" signal. `--ink-muted` is 5.90:1. */
+.resumate-doc h3.pub-year::before {
+  color: var(--ink-muted);
+  content: "##";
+  font-family: var(--font-mono);
+  font-size: 15px;
+  font-weight: 700;
+}
+
+/* Publication entries are numbered like reference-list items.
+   Two conditions, both owned by scripts/update_publications.py's output shape:
+   the page carries `h3.pub-year` headings (so prose pages are never numbered),
+   and an entry paragraph opens with its bold title (so the trailing italic
+   "Last updated" note and the Citation Statistics list stay unnumbered).
+   Never `display: grid` here — every inline child of a grid container becomes
+   its own grid item, which scatters authors into the 32px index track. */
+.resumate-doc:has(h3.pub-year) {
+  counter-reset: docpub;
+}
+
+.resumate-doc:has(h3.pub-year) p:has(> strong:first-child) {
+  max-width: 780px;
+  padding-left: 32px;
+  position: relative;
+}
+
+.resumate-doc:has(h3.pub-year) p:has(> strong:first-child)::before {
+  color: var(--accent);
+  content: "[" counter(docpub) "]";
+  counter-increment: docpub;
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  font-weight: 700;
+  left: 0;
+  position: absolute;
+  top: 2px;
 }
 
 .resumate-doc h4 {
-  color: var(--accent-blue);
+  color: var(--ink-muted);
+  font-family: var(--font-mono);
   font-size: var(--cv-sub);
-  font-weight: 600;
-  margin: 14px 0 4px;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  margin: var(--sp-4) 0 var(--sp-1);
+  text-transform: uppercase;
 }
 
 .resumate-doc p {
   font-size: var(--cv-body);
-  line-height: 1.6;
-  margin: 0 0 8px;
+  line-height: 1.65;
+  margin: 0 0 var(--sp-2);
 }
 
 .resumate-doc ul,
 .resumate-doc ol {
-  margin: 8px 0 12px;
-  padding-left: 17px;
+  list-style: none;
+  margin: var(--sp-2) 0 var(--sp-3);
+  padding-left: 0;
 }
 
 .resumate-doc li {
-  color: var(--ink-700);
+  color: var(--ink-soft);
   font-size: var(--cv-body);
-  line-height: 1.5;
+  line-height: 1.55;
+  padding-left: 16px;
+  position: relative;
+}
+
+.resumate-doc ul > li::before {
+  color: var(--accent);
+  content: "▸";
+  font-size: 11px;
+  left: 0;
+  position: absolute;
+  top: 0;
+}
+
+.resumate-doc ol {
+  counter-reset: docol;
+}
+
+.resumate-doc ol > li {
+  padding-left: 26px;
+}
+
+.resumate-doc ol > li::before {
+  color: var(--accent);
+  content: counter(docol) ".";
+  counter-increment: docol;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 700;
+  left: 0;
+  position: absolute;
+  top: 1px;
 }
 
 .resumate-doc li + li,
@@ -685,72 +979,73 @@ body:has(.resumate-page) > .main {
   margin-bottom: 0;
 }
 
-.resumate-doc li::marker {
-  color: var(--accent-blue);
-}
-
 .resumate-doc strong {
-  color: var(--ink-900);
-  font-weight: 700;
+  color: var(--ink);
+  font-weight: 600;
 }
 
 .resumate-doc em {
-  color: var(--ink-500);
+  color: var(--ink-muted);
+  font-style: normal;
+  font-family: var(--font-mono);
+  font-size: 12.5px;
 }
 
 .resumate-doc a {
-  color: var(--accent-blue);
+  color: var(--accent);
   overflow-wrap: anywhere;
   text-decoration: underline;
-  text-decoration-color: rgba(0, 91, 162, 0.35);
+  text-decoration-color: var(--accent-soft);
   text-underline-offset: 2px;
   word-break: normal;
 }
 
 .resumate-doc a:hover,
 .resumate-doc a:focus-visible {
-  text-decoration-color: var(--accent-blue);
+  text-decoration-color: var(--accent);
 }
 
 .resumate-doc hr {
   background: none;
   border: 0;
-  border-top: 1px solid #ececec;
-  margin: 18px 0;
+  border-top: 1px dashed var(--rule);
+  margin: var(--sp-4) 0;
 }
 
 .resumate-doc code {
-  background: #f5f5f5;
+  background: var(--band);
+  border: 1px solid var(--rule);
   border-radius: var(--radius-sm);
   font-family: var(--font-mono);
   font-size: 12px;
-  padding: 1px 5px;
+  padding: 0 4px;
 }
 
 .resumate-doc pre {
-  background: #f8f8f8;
-  border: 1px solid #ececec;
+  background: var(--band);
+  border: 1px solid var(--rule);
   line-height: 1.55;
-  margin: 12px 0;
+  margin: var(--sp-3) 0;
   overflow-x: auto;
-  padding: 12px 14px;
+  padding: var(--sp-3) var(--sp-4);
 }
 
 .resumate-doc pre code {
   background: none;
+  border: 0;
   border-radius: 0;
   padding: 0;
 }
 
 .resumate-doc blockquote {
-  border-left: 3px solid var(--accent-blue);
-  color: var(--ink-500);
-  margin: 12px 0;
-  padding: 2px 0 2px 14px;
+  border-left: 3px solid var(--accent);
+  color: var(--ink-muted);
+  margin: var(--sp-3) 0;
+  padding: 2px 0 2px var(--sp-4);
 }
 
 .resumate-doc blockquote p {
-  margin-bottom: 4px;
+  margin-bottom: var(--sp-1);
 }
 
 .resumate-doc blockquote p:last-child {
@@ -758,38 +1053,101 @@ body:has(.resumate-page) > .main {
 }
 
 .resumate-doc img {
-  border: 1px solid #ececec;
+  border: 1px solid var(--rule);
   display: block;
   height: auto;
-  margin: 12px 0;
+  margin: var(--sp-3) 0;
   max-width: 100%;
 }
 
 .resumate-doc table {
   border-collapse: collapse;
   font-size: var(--cv-sub);
-  margin: 12px 0 14px;
+  margin: var(--sp-3) 0 var(--sp-4);
   width: 100%;
 }
 
 .resumate-doc th {
-  border-bottom: 1.5px solid var(--ink-900);
-  color: var(--ink-900);
-  font-family: var(--font-grotesk);
-  font-size: 10.5px;
+  background: var(--band);
+  border: 1px solid var(--rule);
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: var(--cv-gl);
   font-weight: 700;
   letter-spacing: 0.08em;
-  padding: 6px 12px 6px 0;
+  padding: 6px 10px;
   text-align: left;
   text-transform: uppercase;
 }
 
 .resumate-doc td {
-  border-bottom: 1px solid #ececec;
-  color: var(--ink-700);
-  padding: 6px 12px 6px 0;
+  border: 1px solid var(--rule);
+  color: var(--ink-soft);
+  padding: 6px 10px;
   vertical-align: top;
 }
+
+/* ============================================================
+   9b. Search — PaperMod's widget, re-skinned onto the plate
+   ============================================================
+   The ids belong to js/fastsearch.js, so they are restyled rather than
+   renamed. PaperMod's defaults (`--tertiary` 2px border, bold system-font
+   input, --radius pills) read as a different product next to the § modules. */
+
+.resumate-search #searchbox input {
+  background: var(--plate);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-sm);
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 400;
+  padding: 9px 12px;
+}
+
+.resumate-search #searchbox input::placeholder {
+  color: var(--ink-muted);
+}
+
+.resumate-search #searchbox input:focus {
+  border-color: var(--accent);
+  outline: none;
+}
+
+.resumate-search #searchResults {
+  margin: var(--sp-4) 0 0;
+  padding: 0;
+}
+
+.resumate-search #searchResults li {
+  background: var(--plate);
+  border: 1px solid var(--rule);
+  border-radius: 0;
+  color: var(--ink-soft);
+  font-size: var(--cv-body);
+  font-weight: 500;
+  margin: 0 0 -1px;
+  padding: 10px var(--sp-4);
+}
+
+/* The whole row is one hit target (the theme stretches an absolute `a` over
+   it), so the affordance belongs to the row, not to link text. */
+.resumate-search #searchResults li:hover,
+.resumate-search #searchResults li.focus {
+  border-color: var(--accent);
+  box-shadow: 3px 3px 0 var(--accent-soft);
+  color: var(--ink);
+  transform: none;
+  z-index: 1;
+}
+
+.resumate-search #searchResults a {
+  text-decoration: none;
+}
+
+/* ============================================================
+   10. Print — A4, monochrome, no grid and no plate decoration
+   ============================================================ */
 
 @media print {
   @page {
@@ -797,8 +1155,14 @@ body:has(.resumate-page) > .main {
     size: A4;
   }
 
-  body:has(.resumate-page) {
-    background: #ffffff;
+  /* Must repeat the `.list`/`.dark` variants: the screen rule above matches
+     `body.list:has(.resumate-page)` on the home page and would otherwise outrank
+     a bare `body:has()` reset, printing the engineering grid onto paper. */
+  body:has(.resumate-page),
+  body.list:has(.resumate-page),
+  body.dark:has(.resumate-page) {
+    background-color: #ffffff;
+    background-image: none;
   }
 
   body:has(.resumate-page) > .header,
@@ -811,10 +1175,53 @@ body:has(.resumate-page) > .main {
     padding: 0;
   }
 
+  /* One switch flattens every accent-coloured decoration to ink. */
+  .resumate-page {
+    --accent: #1c1e21;
+    --band: transparent;
+    --plate: #ffffff;
+  }
+
   .resumate-sheet {
-    border-top-width: 3px;
+    border: 0;
     box-shadow: none;
     width: 100%;
+  }
+
+  /* A4 is narrower than the two-column grid wants. Printing it as one column
+     lets the modules paginate in reading order (§01–§09) instead of stranding
+     half of every page beside a short sidebar. */
+  .resumate-body {
+    gap: var(--sp-4);
+    grid-template-columns: 1fr;
+    padding: var(--sp-5) var(--sp-6) var(--sp-6);
+  }
+
+  .resumate-hairline {
+    display: none;
+  }
+
+  /* Flex columns fragment badly across pages; blocks with margins do not. */
+  .resumate-main,
+  .resumate-side {
+    display: block;
+  }
+
+  .resumate-sec,
+  .resumate-sblock {
+    margin-bottom: var(--sp-4);
+  }
+
+  .resumate-masthead {
+    padding: var(--sp-6) var(--sp-6) var(--sp-5);
+  }
+
+  .resumate-docstrip,
+  .resumate-sec > h2,
+  .resumate-side h3,
+  .resumate-doc h2,
+  .resumate-doc th {
+    background: none;
   }
 
   .resumate-page a {
@@ -826,14 +1233,23 @@ body:has(.resumate-page) > .main {
     display: none;
   }
 
+  /* Keep the small units whole; let a long module (Career) flow across pages —
+     `break-inside: avoid` on the module itself strands a half-empty page in
+     front of every section taller than the remaining space. */
   .resumate-entry,
   .resumate-pubs li,
-  .resumate-block,
-  .resumate-sblock {
+  .resumate-edu,
+  .resumate-skillgroup {
     break-inside: avoid;
   }
 
+  .resumate-sec > h2,
+  .resumate-side h3 {
+    break-after: avoid;
+  }
+
   .resumate-doc h2,
+  .resumate-doc h3,
   .resumate-doc h4 {
     break-after: avoid;
   }
@@ -847,42 +1263,121 @@ body:has(.resumate-page) > .main {
   }
 }
 
-@media (max-width: 720px) {
-  body:has(.resumate-page) > .main {
-    padding: 16px 8px;
-  }
+/* ============================================================
+   11. Narrow viewports
+   ============================================================ */
 
-  .resumate-masthead {
-    padding: 30px 24px 22px;
+/* Between the desktop layout and the stack, a fixed 300px sidebar out-measures
+   the column it is meant to support: at 768px the main column fell to 302px and
+   entry titles shredded into five lines while EDUCATION/SKILLS sat in 300px of
+   slack. Let the sidebar give width back first. */
+@media (max-width: 1040px) {
+  .resumate-body {
+    grid-template-columns: minmax(0, 1fr) 1px minmax(200px, 250px);
   }
+}
 
+/* Below this there is no width left to split: two columns cost the main column
+   more than the sidebar adjacency is worth. */
+@media (max-width: 860px) {
   .resumate-body {
     grid-template-columns: 1fr;
   }
 
-  .resumate-side {
-    border-bottom: 1px solid #ececec;
-    border-right: 0;
-    padding: 26px 24px;
+  .resumate-hairline {
+    display: none;
+  }
+}
+
+@media (max-width: 720px) {
+  body:has(.resumate-page) > .main {
+    padding: 24px 12px 32px;
   }
 
-  .resumate-main {
-    padding: 26px 24px 34px;
+  body:has(.resumate-page) .nav,
+  body:has(.resumate-page) .footer {
+    padding-inline: 12px;
+  }
+
+  .resumate-docstrip {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 2px;
+    padding: var(--sp-2) var(--sp-5);
+  }
+
+  .resumate-masthead {
+    padding: var(--sp-6) var(--sp-5) var(--sp-5);
+  }
+
+  .resumate-masthead-doc {
+    padding: var(--sp-5) var(--sp-5) var(--sp-4);
+  }
+
+  .resumate-name {
+    font-size: 30px;
+  }
+
+  .resumate-masthead-doc .resumate-name {
+    font-size: 22px;
+  }
+
+  .resumate-contacts {
+    grid-template-columns: 1fr;
+    max-width: none;
+    row-gap: var(--sp-2);
+  }
+
+  /* `dd { grid-column: 2 }` would conjure an implicit second column and keep the
+     pairs side by side in the one-column layout. */
+  .resumate-contacts dt,
+  .resumate-contacts dd {
+    grid-column: 1;
+  }
+
+  .resumate-contacts dt {
+    text-align: left;
+  }
+
+  .resumate-contacts dd {
+    margin-bottom: 2px;
+  }
+
+  /* The single-column collapse and the hairline are owned by the 860px step
+     above; only the padding changes again here. */
+  .resumate-body {
+    padding: var(--sp-5);
+  }
+
+  .resumate-entry-head {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  /* No room for a leader in a stacked head — and a 0-height dotted box would
+     draw a stray rule across the column. */
+  .resumate-entry-head::after {
+    display: none;
   }
 
   .resumate-doc {
-    padding: 26px 24px 34px;
+    padding: var(--sp-5);
+  }
+
+  .resumate-doc:has(h3.pub-year) p:has(> strong:first-child) {
+    padding-left: 26px;
   }
 }
 
-body:has(.chronology-page) {
-  background: #e9eaec;
-}
+/* ============================================================
+   12. Chronology board
+   ============================================================ */
 
 body:has(.chronology-page) > .main {
   max-width: none;
   min-height: 100dvh;
-  padding: 24px 16px;
+  padding: 24px 16px 40px;
 }
 
 .chronology-page {
@@ -894,41 +1389,42 @@ body:has(.chronology-page) > .main {
 }
 
 .chronology-masthead {
-  padding: 26px 40px 18px;
+  padding: var(--sp-6) var(--sp-7) var(--sp-5);
 }
 
 .chronology-subtitle {
-  color: var(--ink-700);
+  color: var(--ink-soft);
   font-family: var(--font-sans);
   font-size: 13px;
-  line-height: 1.45;
-  margin: 10px 0 0;
+  line-height: 1.55;
+  margin: var(--sp-3) 0 0;
   max-width: 760px;
 }
 
 .chronology-board {
-  background: #ffffff;
-  border-top: 1px solid #d8d8d8;
+  background: var(--plate);
+  border-top: 1px solid var(--rule);
   overflow: visible;
 }
 
 .chronology-years,
 .chronology-row {
   display: grid;
-  grid-template-columns: 112px repeat(9, minmax(72px, 1fr));
+  grid-template-columns: 132px repeat(9, minmax(72px, 1fr));
 }
 
 .chronology-years {
-  background: #ffffff;
-  border-bottom: 1px solid #dcdfe5;
-  color: var(--ink-500);
-  font-family: var(--font-grotesk);
-  font-size: 10.5px;
-  font-weight: 700;
+  background: var(--band);
+  border-bottom: 1px solid var(--rule);
+  color: var(--ink-muted);
+  font-family: var(--font-mono);
+  font-size: var(--cv-gl);
+  font-weight: 500;
+  letter-spacing: 0.08em;
 }
 
 .chronology-years span {
-  border-left: 1px solid #dcdfe5;
+  border-left: 1px solid var(--rule);
   padding: 6px 8px;
   text-align: center;
 }
@@ -938,7 +1434,7 @@ body:has(.chronology-page) > .main {
 }
 
 .chronology-row {
-  border-bottom: 1px solid #e5e7eb;
+  border-bottom: 1px solid var(--rule);
   min-height: 66px;
 }
 
@@ -948,20 +1444,22 @@ body:has(.chronology-page) > .main {
 
 .chronology-row h2 {
   align-items: center;
-  background: #ffffff;
-  border-right: 1px solid #dcdfe5;
+  background: var(--band);
+  border-right: 1px solid var(--rule);
+  color: var(--ink);
   display: flex;
-  font-family: var(--font-grotesk);
-  font-size: 11px;
-  font-weight: 800;
-  line-height: 1.25;
+  font-family: var(--font-mono);
+  font-size: var(--cv-mod);
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  line-height: 1.3;
   margin: 0;
   padding: 10px 14px;
   text-transform: uppercase;
 }
 
 .chronology-track {
-  background-image: linear-gradient(to right, #e5e7eb 1px, transparent 1px);
+  background-image: linear-gradient(to right, var(--rule) 1px, transparent 1px);
   background-size: calc(100% / 9) 100%;
   grid-column: 2 / -1;
   min-height: 66px;
@@ -969,12 +1467,12 @@ body:has(.chronology-page) > .main {
 }
 
 .chronology-card {
-  background: #ffffff;
-  border: 1px solid #d8d8d8;
-  border-left: 3px solid var(--accent-blue);
-  border-radius: 3px;
+  background: var(--plate);
+  border: 1px solid var(--rule);
+  border-left: 3px solid var(--accent);
+  border-radius: var(--radius-sm);
   box-shadow: none;
-  color: #1c1c1c;
+  color: var(--ink-soft);
   height: 28px;
   left: calc(8px + var(--left));
   line-height: 1.25;
@@ -1001,7 +1499,8 @@ body:has(.chronology-page) > .main {
 .chronology-card:hover,
 .chronology-card:focus,
 .chronology-card:focus-visible {
-  box-shadow: 0 8px 22px rgb(0 0 0 / 0.14);
+  border-color: var(--accent);
+  box-shadow: 3px 3px 0 var(--accent-soft);
   height: 28px;
   overflow: visible;
   white-space: nowrap;
@@ -1018,18 +1517,22 @@ body:has(.chronology-page) > .main {
 }
 
 .chronology-card b {
+  color: var(--ink);
   display: inline;
-  font-size: 11.5px;
+  font-size: var(--cv-meta);
+  font-weight: 600;
 }
 
 .chronology-card b::after {
   content: " · ";
+  color: var(--leader);
   font-weight: 500;
 }
 
 .chronology-card span {
-  color: var(--ink-500);
+  color: var(--ink-muted);
   display: inline;
+  font-family: var(--font-mono);
   font-size: 9.8px;
 }
 
@@ -1057,10 +1560,6 @@ body:has(.chronology-page) > .main {
     padding: 18px 10px 40px;
   }
 
-  .chronology-hero h1 {
-    font-size: 34px;
-  }
-
   .chronology-sheet {
     width: 100%;
   }
@@ -1075,13 +1574,13 @@ body:has(.chronology-page) > .main {
   }
 
   .chronology-row h2 {
-    border-bottom: 1px solid #e5e7eb;
+    border-bottom: 1px solid var(--rule);
     border-right: 0;
-    padding: 14px 16px;
+    padding: 12px 16px;
   }
 
   .chronology-track {
-    background: #ffffff;
+    background: var(--plate);
     display: flex;
     flex-direction: column;
     gap: 10px;

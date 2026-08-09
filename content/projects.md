@@ -66,7 +66,7 @@ mimic-iv-omop-pg is a PostgreSQL port of the OHDSI/MIMIC ETL. It lets MIMIC-IV r
 ### LangGraph-based CT Metal Artifact Reduction
 
 **Duration:** Dec 2024 – Present  
-**Role:** Researcher, Seoul National University BiLab
+**Role:** Researcher, Seoul National University BiLab  
 **Advisors:** Prof. Kyungsang Kim (Harvard Medical School, Massachusetts General Hospital), Prof. Dongheon Lee
 
 **Description:**  
@@ -87,7 +87,7 @@ This project studies adaptive CT metal artifact reduction workflows for robust m
 
 **Duration:** Dec 2023 – Dec 2024  
 **Role:** Visiting Researcher  
-**Institution:** Chungnam University Medical Engineering Laboratory
+**Institution:** Chungnam University Medical Engineering Laboratory  
 **Supervisor:** Prof. Kyungsang Kim, Prof. Dongheon Lee
 
 **Description:**  
@@ -150,10 +150,7 @@ Conducted comprehensive research in computer vision, focusing on hierarchical le
 
 **Technologies:** Python, TensorFlow, OpenCV, Computer Vision, Deep Learning
 
-**Selected Publications:**
-- [Hierarchical open-set object detection in unseen data](https://scholar.google.co.kr/citations?view_op=view_citation&hl=ko&user=cLAlajcAAAAJ&citation_for_view=cLAlajcAAAAJ:UeHWp8X0CEIC) (2019, First Author)
-- [EER-ASSL: Combining Rollback Learning and Deep Learning for Rapid Adaptive Object Detection](https://scholar.google.co.kr/citations?view_op=view_citation&hl=ko&user=cLAlajcAAAAJ&citation_for_view=cLAlajcAAAAJ:zYLM7Y9cAGgC) (2020)
-- [Dynamic MLML-tree based adaptive object detection using heterogeneous data distribution](https://scholar.google.co.kr/citations?view_op=view_citation&hl=ko&user=cLAlajcAAAAJ&citation_for_view=cLAlajcAAAAJ:IjCSPb-OGe4C) (2020)
+The papers from this lab are listed on the [publications](/publications/) page.
 
 ---
 
@@ -166,18 +163,4 @@ I actively collaborate with researchers from:
 
 ---
 
-## Research Interests & Future Directions
-
-My research focuses on developing AI solutions for medical imaging challenges, with particular emphasis on:
-
-- **Medical Image Analysis:** CT artifact reduction, echocardiography analysis
-- **Few-shot Learning:** Adapting models to work with limited medical data
-- **Meta-Learning:** Rapid adaptation to new medical imaging tasks
-- **Clinical Evidence Generation:** target-trial emulation workflows for observational clinical data
-- **Evaluation Reliability:** robust benchmarks, ablations, and reproducible analysis pipelines
-- **Clinical Informatics:** OMOP-CDM and MIMIC-IV workflows for reproducible real-world evidence
-- **Out-of-distribution Generalization:** Ensuring robust performance across diverse datasets
-
----
-
-*For collaboration inquiries or more information about these projects, please [contact me](/about/).*
+*Research interests and contact details are on the [about](/about/) page.*

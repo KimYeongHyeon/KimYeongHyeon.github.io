@@ -1,0 +1,28 @@
+{{- /* 404 wears the plate for the same reason /search/ does: it is reached from
+       the CV surface, not from the blog, so dropping to stock PaperMod chrome
+       would read as having left the site. See DESIGN.md §4 for the boundary —
+       /posts/* is the one surface that deliberately stays stock. */ -}}
+{{- define "main" }}
+<article class="resumate-page">
+  <div class="resumate-sheet">
+    <div class="resumate-docstrip">
+      <span>Kim YeongHyeon — Error</span>
+      <span>Rev. {{ now.Format "2006-01" }} · Seoul, KR</span>
+    </div>
+
+    <header class="resumate-masthead resumate-masthead-doc">
+      <h1 class="resumate-name">404 — Not Found</h1>
+      <div class="resumate-role">The requested page does not exist</div>
+      {{- partial "resumate/viewnav.html" . }}
+    </header>
+
+    <div class="resumate-doc">
+      <p>That address did not match anything on this site. It may have moved, or
+        the link may be out of date.</p>
+      <p>Try the <a href="/">CV</a>, the <a href="/chronology/">chronology</a>,
+        <a href="/publications/">publications</a>, <a href="/projects/">projects</a>,
+        or <a href="/search/">search</a>.</p>
+    </div>
+  </div>
+</article>
+{{- end }}

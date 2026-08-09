@@ -1,0 +1,13 @@
+{{- /* The in-sheet view switcher. One authoritative copy: it is rendered by the
+       CV, the chronology, every resumate-doc page and search, and when each
+       template carried its own copy the `aria-current` state was hand-maintained
+       and had already drifted (doc pages emitted neither pill as current).
+       Current-ness is derived from the page's own RelPermalink so it cannot go
+       stale again; on pages that are not one of the two views (about,
+       publications, projects, search) no pill is marked, which is correct. */ -}}
+<nav class="resumate-viewnav" aria-label="CV views">
+  {{- $here := .RelPermalink }}
+  {{- range slice (dict "url" "/" "label" "CV") (dict "url" "/chronology/" "label" "Chronology") }}
+  <a href="{{ .url }}"{{ if eq $here .url }} aria-current="page"{{ end }}>{{ .label }}</a>
+  {{- end }}
+</nav>
