@@ -31,7 +31,7 @@ PaperMod.
 
 ## Publications pipeline
 
-`content/publications.md` is regenerated weekly (Mondays 09:00 KST) by
+`content/publications.md` is regenerated monthly (1st of the month, 09:00 KST) by
 `.github/workflows/update-publications.yml` running
 `scripts/update_publications.py`, which fetches from the **OpenAlex API**
 using the explicit DOI list inside the script (author-name lookup is

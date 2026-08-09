@@ -24,8 +24,8 @@ so a broken run never commits.
 
 ## Automation
 
-`.github/workflows/update-publications.yml` runs it every Monday 00:00 UTC
-(09:00 KST) and commits only when the output changed. Manual trigger:
+`.github/workflows/update-publications.yml` runs it on the 1st of every
+month at 00:00 UTC (09:00 KST) and commits only when the output changed. Manual trigger:
 Actions tab → "Update Publications from OpenAlex" → Run workflow.
 
 ## Conventions the script maintains
