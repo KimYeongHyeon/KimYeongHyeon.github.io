@@ -130,7 +130,7 @@ Led a collaborative project with professors and doctors to develop a MAML-based 
 **Duration:** March 2018 – Aug 2020  
 **Role:** Graduate Researcher  
 **Lab:** Intelligent Technology Lab, Inha University  
-**PI:** Phillkyu Lee
+**PI:** Phillkyu Rhee
 
 **Description:**  
 Conducted comprehensive research in computer vision, focusing on hierarchical learning, object detection, and active learning methods. The project resulted in multiple publications in peer-reviewed journals.

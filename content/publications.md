@@ -28,14 +28,14 @@ summary: "Research Publications"
 ### 2020 {.pub-year}
 
 **Combining Obstacle Avoidance and Visual Simultaneous Localization and Mapping for Indoor Navigation**  
-Songguo Jin, Minhaz Uddin Ahmed, Jin Woo Kim, **Yeong Kim**, Phill Kyu Rhee  
+Songguo Jin, Minhaz Uddin Ahmed, Jin Woo Kim, **Yeong Kim**, Phillkyu Rhee  
 *Symmetry*  
 [[Paper]](https://doi.org/10.3390/sym12010119) • 10 citations
 
 ---
 
 **EER-ASSL: Combining Rollback Learning and Deep Learning for Rapid Adaptive Object Detection**  
-Minhaz Uddin Ahmed, **Yeong Kim**, Phill Kyu Rhee  
+Minhaz Uddin Ahmed, **Yeong Kim**, Phillkyu Rhee  
 *KSII Transactions on Internet and Information Systems*  
 [[Paper]](https://doi.org/10.3837/tiis.2020.12.009) • 7 citations
 
@@ -44,21 +44,21 @@ Minhaz Uddin Ahmed, **Yeong Kim**, Phill Kyu Rhee
 ### 2019 {.pub-year}
 
 **Dynamic MLML-tree based adaptive object detection using heterogeneous data distribution**  
-Dong Kyun Shin, Minhaz Uddin Ahmed, **Yeong Kim**, Phill Kyu Rhee  
+Dong Kyun Shin, Minhaz Uddin Ahmed, **Yeong Kim**, Phillkyu Rhee  
 *Multimedia Tools and Applications*  
 [[Paper]](https://doi.org/10.1007/s11042-019-08285-7)
 
 ---
 
 **Two person Interaction Recognition Based on Effective Hybrid Learning**  
-Minhaz Uddin Ahmed, **Yeong Kim**, Jin Woo Kim, Rezaul Bashar, Phill Kyu Rhee  
+Minhaz Uddin Ahmed, **Yeong Kim**, Jin Woo Kim, Rezaul Bashar, Phillkyu Rhee  
 *KSII Transactions on Internet and Information Systems*  
 [[Paper]](https://doi.org/10.3837/tiis.2019.02.015) • 8 citations
 
 ---
 
 **Hierarchical Open-Set Object Detection in Unseen Data**  
-**Yeong Kim**, Dong Kyun Shin, Minhaz Uddin Ahmed, Phill Kyu Rhee  
+**Yeong Kim**, Dong Kyun Shin, Minhaz Uddin Ahmed, Phillkyu Rhee  
 *Symmetry*  
 [[Paper]](https://doi.org/10.3390/sym11101271) • 1 citation
 
@@ -67,7 +67,7 @@ Minhaz Uddin Ahmed, **Yeong Kim**, Jin Woo Kim, Rezaul Bashar, Phill Kyu Rhee
 ### 2018 {.pub-year}
 
 **Wild facial expression recognition based on incremental active learning**  
-Minhaz Uddin Ahmed, Kim Jin Woo, **Kim Yeong Hyeon**, Md. Rezaul Bashar, Phill Kyu Rhee  
+Minhaz Uddin Ahmed, Kim Jin Woo, **Kim Yeong Hyeon**, Md. Rezaul Bashar, Phillkyu Rhee  
 *Cognitive Systems Research*  
 [[Paper]](https://doi.org/10.1016/j.cogsys.2018.06.017) • 23 citations
 

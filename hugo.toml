@@ -64,12 +64,6 @@ url = "/about/"
 weight = 20
 
 [[menu.main]]
-identifier = "blog"
-name = "Blog"
-url = "/posts/"
-weight = 25
-
-[[menu.main]]
 identifier = "publications"
 name = "Publications"
 url = "/publications/"

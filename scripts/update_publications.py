@@ -28,6 +28,8 @@ DOIS = [
 SCHOLAR_URL = "https://scholar.google.co.kr/citations?user=cLAlajcAAAAJ&hl=ko"
 # OpenAlex가 쓰는 표기 변형을 모두 커버한다
 BOLD_NAME = re.compile(r"\b(Yeong ?[Hh]yeon Kim|Kim,? Yeong ?[Hh]yeon|YeongHyeon Kim|Yeong Kim|YH Kim)\b")
+# 사이트 전체에서 통일하기로 한 공저자 표기 (OpenAlex 표기 → 사이트 표기)
+NORMALIZE_NAMES = {"Phill Kyu Rhee": "Phillkyu Rhee"}
 
 
 def fetch_work(doi):
@@ -40,6 +42,8 @@ def fetch_work(doi):
 def format_publication(work, doi):
     title = work["display_name"]
     authors = ", ".join(a["author"]["display_name"] for a in work["authorships"])
+    for openalex_name, site_name in NORMALIZE_NAMES.items():
+        authors = authors.replace(openalex_name, site_name)
     authors = BOLD_NAME.sub(r"**\1**", authors)
     source = (work.get("primary_location") or {}).get("source") or {}
     venue = source.get("display_name")
