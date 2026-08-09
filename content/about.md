@@ -1,6 +1,6 @@
 ---
 title: "About Me"
-layout: "about"
+layout: "resumate-doc"
 url: "/about/"
 summary: "About"
 ---

@@ -1,104 +1,87 @@
-# CV Design System
+# Resumate Design System
 
-## 1. Atmosphere & Identity
+A printed-CV aesthetic — a white sheet on a grey desk, blue rule across the top — used for
+everything that is part of the CV. The blog stays on stock PaperMod.
 
-A quiet academic dossier: readable, restrained, and easy to scan. The signature is a compact right-edge table-of-contents island that keeps long CV pages navigable without competing with the content.
+## 1. Page inventory
 
-## 2. Color
+| Page | Template | Design |
+|------|----------|--------|
+| `/` (home) | `layouts/index.html` → `layouts/partials/resumate/cv.html` | Full CV sheet: masthead, sidebar (education, skills, languages), main column (research focus, career, awards, talks, publications, open source) |
+| `/chronology/` | `layouts/_default/chronology.html` | Wide Resumate sheet with a year-grid timeline built from `data/chronology.yaml` |
+| `/publications/`, `/projects/`, `/about/` | `layouts/_default/resumate-doc.html` (`layout: "resumate-doc"`) | Resumate sheet with a compact masthead plus rendered markdown (`.resumate-doc`) |
+| `/posts/**`, `/search/` | PaperMod defaults | Deliberately **not** Resumate — long-form reading and search keep PaperMod's theme, dark mode, and ToC |
 
-### Palette
+`content/publications.md` is rewritten wholesale every Monday by
+`scripts/update_publications.py` (see `.github/workflows/update-publications.yml`), front
+matter included — the `layout: "resumate-doc"` line in that script is the authoritative one
+and must change with this table.
 
-| Role | Token | Light | Dark | Usage |
-|------|-------|-------|------|-------|
-| Surface/primary | `--theme` | PaperMod theme variable | PaperMod theme variable | Main page background |
-| Surface/elevated | `--entry` | PaperMod theme variable | PaperMod theme variable | Floating ToC island |
-| Surface/subtle | `--code-bg` | PaperMod theme variable | PaperMod theme variable | Inline panels and code surfaces |
-| Text/primary | `--primary` | PaperMod theme variable | PaperMod theme variable | Headings and body text |
-| Text/secondary | `--secondary` | PaperMod theme variable | PaperMod theme variable | Metadata and muted text |
-| Border/default | `--border` | PaperMod theme variable | PaperMod theme variable | Dividers and ToC outline |
+The CV lives at the site root; `/cv/` is an alias that redirects home (`content/_index.md`).
 
-### Rules
+Navigation is split in two. The PaperMod header stays on every page and carries the site
+menu (About, Blog, Publications, Projects, Search); the CV and Chronology are reached
+through the `.resumate-viewnav` pill row inside the masthead, so they are deliberately
+absent from `[[menu.main]]` in `hugo.toml`.
 
-- Use PaperMod theme variables rather than raw colors.
-- Use borders and tonal shifts for hierarchy; avoid decorative color.
+Because the CV is markup in a template rather than page content, it is invisible to
+PaperMod's `site.RegularPages` search index. `layouts/index.json` overrides the theme's
+version and prepends the plainified CV so `/search/` still finds it.
 
-## 3. Typography
+## 2. Class conventions
 
-### Scale
+Every Resumate class is prefixed `resumate-` and defined in `assets/css/extended/custom.css`.
 
-| Level | Size | Weight | Line Height | Tracking | Usage |
-|-------|------|--------|-------------|----------|-------|
-| H1 | Theme default | 700 | Theme default | 0 | Page title |
-| H2 | Theme default | 600 | Theme default | 0 | CV sections |
-| H3 | Theme default | 600 | Theme default | 0 | Positions, awards, talks |
-| Body | Theme default | 400 | 1.75 | 0 | CV content |
-| Body/sm | 0.875rem | 400-500 | 1.45 | 0 | ToC and metadata |
+- `resumate-page` — outermost `<article>`; declares the design tokens and switches the page
+  chrome via `body:has(.resumate-page)` (grey desk background, full-bleed `main`). The sheet
+  is light in both colour schemes, so that rule also pins PaperMod's palette variables to
+  their light values; the `.list` and `.dark` selector variants exist purely to outrank the
+  theme's `.dark.list` background.
+- `resumate-sheet` — the white paper surface (860px, blue top rule, one drop shadow).
+- `resumate-masthead` — name (`resumate-name`), role line (`resumate-role`), contact row
+  (`resumate-contacts`, `resumate-k`), view switcher (`resumate-viewnav`).
+- `resumate-body` / `resumate-side` / `resumate-main` — the two-column CV grid; collapses
+  to one column under 720px.
+- Section and entry primitives: `resumate-sec`, `resumate-block`, `resumate-entry`
+  (`-head`, `-title`, `-date`, `-sub`), `resumate-bullets`, `resumate-lede`, and
+  `resumate-pubs` (`resumate-ptitle`, `-pauthors`, `-pvenue`).
+- Sidebar primitives: `resumate-sblock`, `resumate-edu` (`resumate-d`, `-s`, `-y`),
+  `resumate-skillgroup` (`resumate-gl`, `resumate-chips`, `resumate-chip`), and
+  `resumate-langs` (`resumate-lang`, `resumate-ln`, `resumate-lv`).
+- `resumate-doc` — the only class that styles *rendered markdown*. Its `h2`, `h3`, `p`, and
+  `li` rules mirror `.resumate-sec h2`, `.resumate-entry-title`, and `.resumate-bullets li`
+  so a markdown page reads like a hand-built CV section. Scoped strictly to `.resumate-doc`;
+  it never touches `.post-content`.
+- `chronology-*` — timeline-only additions layered on top of the Resumate sheet.
 
-### Font Stack
+Hand-authored CV markup lives in templates (`layouts/partials/resumate/cv.html`, and
+`layouts/_default/chronology.html` + `data/chronology.yaml`); markdown pages get their
+structure from `.resumate-doc` instead. Do not mix the two on one page.
 
-- Primary: PaperMod system font stack.
-- Mono: PaperMod code font stack.
+## 3. Tokens
 
-### Rules
-
-- Keep the CV text compact but readable.
-- Do not scale type with viewport width.
-
-## 4. Spacing & Layout
-
-### Base Unit
-
-All spacing derives from a base of 4px.
+Colors, fonts, and type sizes are CSS custom properties declared once on `.resumate-page`
+in `assets/css/extended/custom.css`. Use the token, never a raw value.
 
 | Token | Value | Usage |
 |-------|-------|-------|
-| `--space-1` | 4px | Tight internal spacing |
-| `--space-2` | 8px | Compact list spacing |
-| `--space-3` | 12px | ToC inner padding |
-| `--space-4` | 16px | Comfortable item spacing |
-| `--space-6` | 24px | Page and panel spacing |
-| `--space-8` | 32px | Section spacing |
+| `--ink-900` / `--ink-700` / `--ink-500` | `#000` / `#454545` / `#666` | Headings / body / metadata |
+| `--paper` | `#ffffff` | Sheet surface |
+| `--accent-blue` | `#005ba2` | Top rule, role line, links, list markers, sub-headings |
+| `--elev-sheet` | `0 8px 32px rgba(0,0,0,.12)` | The only shadow in the system |
+| `--radius-sm` | `4px` | Chips and nav pills |
+| `--font-serif` (Lora) | — | Name only |
+| `--font-grotesk` (Space Grotesk) | — | Section headings, dates, chips, metadata |
+| `--font-sans` (Inter) | — | Everything else |
+| `--cv-name` … `--cv-meta` | `38 / 15 / 12 / 11 / 14.5 / 12.5 / 13.5 / 11.5 px` | Fixed type scale — sizes never scale with the viewport |
 
-### Grid
+Hierarchy comes from rules, weight, and letter-spacing, not from decorative color or extra
+shadows. Spacing is authored in px against the existing rhythm: 56px sheet gutters, 26px
+between blocks, 18px between entries, 8px inside an entry.
 
-- Content width follows PaperMod `--main-width`.
-- Floating ToC appears only when the viewport can provide a separate right rail.
+## 4. Print & responsive
 
-### Rules
-
-- Do not let navigation overlap the CV body.
-- Keep mobile reading single-column.
-
-## 5. Components
-
-### Compact ToC Island
-
-- **Structure**: PaperMod `.toc` rendered before `.post-content`.
-- **Variants**: inline on narrow viewports, fixed to the right edge on desktop.
-- **Content**: top-level sections only; no visible title label.
-- **Spacing**: `--space-2`, `--space-3`, `--space-4`.
-- **States**: hover, active, focus-visible.
-- **Accessibility**: preserve semantic anchor links.
-- **Motion**: color and transform transitions only.
-
-## 6. Motion & Interaction
-
-| Type | Duration | Easing | Usage |
-|------|----------|--------|-------|
-| Micro | 150ms | ease-out | ToC hover and active states |
-| Standard | 220ms | ease-in-out | Surface transitions |
-
-### Rules
-
-- Animate `transform`, `opacity`, and color only.
-- Respect `prefers-reduced-motion`.
-
-## 7. Depth & Surface
-
-### Strategy
-
-Mixed, but restrained: borders for structure and a small shadow only for the desktop ToC island.
-
-| Level | Value | Usage |
-|-------|-------|-------|
-| Subtle | `0 8px 28px rgb(0 0 0 / 0.08)` | Desktop ToC island |
+`@media print` flattens the sheet to A4 (white background, no shadow, no link color), drops
+the site header and footer, and sets `break-inside: avoid` on entries, publications, and
+blocks — the CV is meant to be printed straight from the browser. Under 720px the CV grid collapses to one column and
+gutters drop to 24px; under 820px the chronology grid becomes a stacked card list.

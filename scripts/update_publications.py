@@ -63,7 +63,7 @@ def update_publications_file(author):
     # Markdown 파일 생성
     content = f"""---
 title: "Publications"
-layout: "publications"
+layout: "resumate-doc"
 url: "/publications/"
 summary: "Research Publications"
 ---

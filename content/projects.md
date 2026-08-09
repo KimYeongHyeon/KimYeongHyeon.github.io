@@ -1,6 +1,6 @@
 ---
 title: "Research Projects"
-layout: "projects"
+layout: "resumate-doc"
 url: "/projects/"
 summary: "Current and Past Research Projects"
 ---

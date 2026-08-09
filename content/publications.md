@@ -1,6 +1,6 @@
 ---
 title: "Publications"
-layout: "publications"
+layout: "resumate-doc"
 url: "/publications/"
 summary: "Research Publications"
 ---

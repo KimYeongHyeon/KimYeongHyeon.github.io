@@ -1,0 +1,20 @@
+{{- define "main" }}
+<article class="resumate-page theme-light">
+  <div class="resumate-sheet">
+    <header class="resumate-masthead">
+      <h1 class="resumate-name">{{ .Title }}</h1>
+      {{- with or .Params.summary .Summary }}
+      <div class="resumate-role">{{ . }}</div>
+      {{- end }}
+      <nav class="resumate-viewnav" aria-label="CV views">
+        <a href="/">CV</a>
+        <a href="/chronology/">Chronology</a>
+      </nav>
+    </header>
+
+    <div class="resumate-doc">
+      {{ .Content }}
+    </div>
+  </div>
+</article>
+{{- end }}

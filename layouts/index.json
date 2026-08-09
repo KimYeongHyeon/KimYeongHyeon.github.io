@@ -1,0 +1,11 @@
+{{- /* Search index. Extends the PaperMod default so the CV, which lives in the
+       home template rather than in page content, stays searchable. */ -}}
+{{- $index := slice -}}
+{{- $cv := partial "resumate/cv.html" . | plainify | htmlUnescape | replaceRE `\s+` " " | chomp -}}
+{{- $index = $index | append (dict "title" .Title "content" $cv "permalink" .Permalink "summary" (.Params.summary | default site.Params.description)) -}}
+{{- range site.RegularPages -}}
+    {{- if and (not .Params.searchHidden) (ne .Layout `archives`) (ne .Layout `search`) -}}
+    {{- $index = $index | append (dict "title" .Title "content" .Plain "permalink" .Permalink "summary" .Summary) -}}
+    {{- end -}}
+{{- end -}}
+{{- $index | jsonify -}}

@@ -1,6 +1,6 @@
 baseURL = 'https://kimyeonghyeon.github.io/'
 locale = 'en-us'
-title = 'CV'
+title = 'Kim YeongHyeon'
 theme = 'PaperMod'
 
 [params]
@@ -24,28 +24,6 @@ hideSummary = false
 showtoc = true
 tocopen = true
 
-# Profile mode
-[params.profileMode]
-enabled = true
-title = "CV"
-subtitle = "Kim YeongHyeon | Ph.D Student @ BiLab, SNU"
-
-[[params.profileMode.buttons]]
-name = "CV"
-url = "/cv"
-
-[[params.profileMode.buttons]]
-name = "Chronology"
-url = "/chronology"
-
-[[params.profileMode.buttons]]
-name = "Publications"
-url = "/publications"
-
-[[params.profileMode.buttons]]
-name = "Projects"
-url = "/projects"
-
 # Social icons
 [[params.socialIcons]]
 name = "email"
@@ -63,19 +41,8 @@ url = "https://github.com/KimYeongHyeon"
 name = "linkedin"
 url = "https://www.linkedin.com/in/yeonghyeon-kim/"
 
-# Menu
-[[menu.main]]
-identifier = "cv"
-name = "CV"
-url = "/cv/"
-weight = 10
-
-[[menu.main]]
-identifier = "chronology"
-name = "Chronology"
-url = "/chronology/"
-weight = 15
-
+# Menu. The CV (home) and Chronology are linked from the in-sheet view switcher,
+# so they are intentionally absent here.
 [[menu.main]]
 identifier = "about"
 name = "About"
